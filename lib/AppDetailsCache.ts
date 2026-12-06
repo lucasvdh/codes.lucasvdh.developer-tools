@@ -3,6 +3,11 @@ import AthomApi, {AppData, BuildDetail, BuildSummary, StatPoint, Suggestion} fro
 const DAY = 24 * 60 * 60 * 1000;
 /** How far back install stats are kept; the widgets show at most 30 days. */
 export const STATS_RETENTION_MS = 35 * DAY;
+/**
+ * The detail of a build (for its changelog) is fetched again after this
+ * long; a new live build is fetched right away.
+ */
+export const BUILD_DETAIL_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
 export type AppDetailKey = 'suggestions' | 'builds' | 'installStats' | 'driverStats' | 'liveBuild';
 
@@ -26,6 +31,7 @@ export interface AppDetails {
  */
 export class AppDetailsCache {
   private cache: Map<string, AppDetails> = new Map();
+  private buildDetails: Map<string, { buildId: number, build: BuildDetail | null, fetchedAt: number }> = new Map();
 
   /** Always fetches, and keeps the result for other readers. */
   async fetch(api: AthomApi, appData: AppData): Promise<AppDetails> {
@@ -37,7 +43,7 @@ export class AppDetailsCache {
       api.getBuilds(appId),
       api.getInstallStats(appId),
       api.getDriverStats(appId),
-      liveBuildId !== undefined && liveBuildId !== null ? api.getBuild(appId, liveBuildId) : Promise.resolve(null),
+      liveBuildId !== undefined && liveBuildId !== null ? this.getBuildDetail(api, appId, liveBuildId) : Promise.resolve(null),
     ]);
 
     const details: AppDetails = {fetchedAt: Date.now(), errors: {}};
@@ -49,11 +55,22 @@ export class AppDetailsCache {
     else details.errors.installStats = installStats.reason;
     if (driverStats.status === 'fulfilled') details.driverStats = compactDriverStats(driverStats.value);
     else details.errors.driverStats = driverStats.reason;
-    if (liveBuild.status === 'fulfilled') details.liveBuild = compactBuildDetail(liveBuild.value);
+    if (liveBuild.status === 'fulfilled') details.liveBuild = liveBuild.value;
     else details.errors.liveBuild = liveBuild.reason;
 
     this.cache.set(appId, details);
     return details;
+  }
+
+  /** The live build of an app, from the last fetch while it is recent enough. */
+  private async getBuildDetail(api: AthomApi, appId: string, buildId: number): Promise<BuildDetail | null> {
+    const cached = this.buildDetails.get(appId);
+    if (cached && cached.buildId === buildId && Date.now() - cached.fetchedAt < BUILD_DETAIL_MAX_AGE_MS) {
+      return cached.build;
+    }
+    const build = compactBuildDetail(await api.getBuild(appId, buildId));
+    this.buildDetails.set(appId, {buildId, build, fetchedAt: Date.now()});
+    return build;
   }
 
   /** The cached details when they are younger than maxAgeMs, else fetches them. */

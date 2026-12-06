@@ -11,6 +11,10 @@ import {
 } from "../../lib/AthomApi";
 import PatStore from "../../lib/PatStore";
 import AthomApi from "../../lib/AthomApi";
+import {collectGarbage} from "../../lib/memory";
+
+/** How long after a poll the App overview devices have usually finished too. */
+const GC_DELAY_MS = 30 * 1000;
 import ApiRegistry from "../../lib/ApiRegistry";
 import {appName, ownerLabelFor} from "../../lib/appUtils";
 import {services} from "../../lib/services";
@@ -59,6 +63,7 @@ interface AppExtras {
 class AppDriver extends Driver {
   private interval?: NodeJS.Timeout;
   private polling?: Promise<void>;
+  private gcTimeout?: NodeJS.Timeout;
   private pollAgain = false;
   private appInstallsChangedTrigger?: FlowCardTriggerDevice;
   private appInstallsCloudChangedTrigger?: FlowCardTriggerDevice;
@@ -348,8 +353,18 @@ class AppDriver extends Driver {
       } while (this.pollAgain);
     })().finally(() => {
       this.polling = undefined;
+      this.scheduleGarbageCollection();
     });
     return this.polling;
+  }
+
+  /** Gives the memory of a poll back right away instead of over many minutes. */
+  private scheduleGarbageCollection(): void {
+    if (this.gcTimeout) this.homey.clearTimeout(this.gcTimeout);
+    this.gcTimeout = this.homey.setTimeout(() => {
+      this.gcTimeout = undefined;
+      collectGarbage();
+    }, GC_DELAY_MS);
   }
 
   private async poll(tries: number = 3): Promise<void> {

@@ -214,7 +214,9 @@ function createHomey({manifest, settings, language = 'en'}) {
     __: (key, tokens) => (tokens ? `${key} ${JSON.stringify(tokens)}` : key),
     log() {},
     error(...args) { homey.errors.push(args); },
+    // Timeouts run on the next turn, so retries and delayed work don't slow the tests.
     setTimeout: (callback) => setImmediate(callback),
+    clearTimeout: (handle) => clearImmediate(handle),
     setInterval: (callback, ms) => {
       const handle = {callback, ms};
       homey.intervals.push(handle);
