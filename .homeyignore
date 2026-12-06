@@ -2,4 +2,5 @@
 /.idea
 /docs
 test.ts
-test.js/test
+test.js
+/test
