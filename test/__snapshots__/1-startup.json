@@ -1,0 +1,1646 @@
+{
+  "fired": [
+    {
+      "card": "app_installs_changed",
+      "device": "app.five",
+      "tokens": {
+        "installs": 20,
+        "installs_delta": 20
+      }
+    },
+    {
+      "card": "app_installs_changed",
+      "device": "app.one",
+      "tokens": {
+        "installs": 100,
+        "installs_delta": 100
+      }
+    },
+    {
+      "card": "app_installs_changed",
+      "device": "app.three",
+      "tokens": {
+        "installs": 50,
+        "installs_delta": 50
+      }
+    },
+    {
+      "card": "app_installs_changed",
+      "device": "app.two",
+      "tokens": {
+        "installs": 5,
+        "installs_delta": 5
+      }
+    },
+    {
+      "card": "app_installs_changed",
+      "device": "org.app",
+      "tokens": {
+        "installs": 1000,
+        "installs_delta": 1000
+      }
+    },
+    {
+      "card": "app_installs_cloud_changed",
+      "device": "app.one",
+      "tokens": {
+        "installs": 30,
+        "installs_delta": 30
+      }
+    },
+    {
+      "card": "app_installs_cloud_changed",
+      "device": "org.app",
+      "tokens": {
+        "installs": 600,
+        "installs_delta": 600
+      }
+    },
+    {
+      "card": "app_installs_local_changed",
+      "device": "app.five",
+      "tokens": {
+        "installs": 20,
+        "installs_delta": 20
+      }
+    },
+    {
+      "card": "app_installs_local_changed",
+      "device": "app.one",
+      "tokens": {
+        "installs": 70,
+        "installs_delta": 70
+      }
+    },
+    {
+      "card": "app_installs_local_changed",
+      "device": "app.three",
+      "tokens": {
+        "installs": 50,
+        "installs_delta": 50
+      }
+    },
+    {
+      "card": "app_installs_local_changed",
+      "device": "app.two",
+      "tokens": {
+        "installs": 5,
+        "installs_delta": 5
+      }
+    },
+    {
+      "card": "app_installs_local_changed",
+      "device": "org.app",
+      "tokens": {
+        "installs": 400,
+        "installs_delta": 400
+      }
+    },
+    {
+      "card": "app_live_build_crashes_changed",
+      "device": "app.one",
+      "tokens": {
+        "crashes": 3,
+        "crashes_delta": 3
+      }
+    },
+    {
+      "card": "app_live_build_crashes_changed",
+      "device": "app.two",
+      "tokens": {
+        "crashes": 0,
+        "crashes_delta": 0
+      }
+    },
+    {
+      "card": "app_live_build_crashes_changed",
+      "device": "app.two",
+      "tokens": {
+        "crashes": 0,
+        "crashes_delta": 0
+      }
+    },
+    {
+      "card": "app_live_build_crashes_changed",
+      "device": "org.app",
+      "tokens": {
+        "crashes": 7,
+        "crashes_delta": 7
+      }
+    },
+    {
+      "card": "app_live_version_changed",
+      "device": "app.five",
+      "tokens": {
+        "changelog": "First",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "card": "app_live_version_changed",
+      "device": "app.one",
+      "tokens": {
+        "changelog": "Fixed things",
+        "version": "1.2.0"
+      }
+    },
+    {
+      "card": "app_live_version_changed",
+      "device": "app.three",
+      "tokens": {
+        "changelog": "Initial",
+        "version": "2.0.0"
+      }
+    },
+    {
+      "card": "app_live_version_changed",
+      "device": "app.two",
+      "tokens": {
+        "changelog": "",
+        "version": "none"
+      }
+    },
+    {
+      "card": "app_live_version_changed",
+      "device": "app.two",
+      "tokens": {
+        "changelog": "",
+        "version": "none"
+      }
+    },
+    {
+      "card": "app_live_version_changed",
+      "device": "org.app",
+      "tokens": {
+        "changelog": "Org release",
+        "version": "3.1.0"
+      }
+    },
+    {
+      "card": "app_rating_changed",
+      "device": "app.five",
+      "tokens": {
+        "rating": 5,
+        "rating_delta": 0
+      }
+    },
+    {
+      "card": "app_rating_changed",
+      "device": "app.one",
+      "tokens": {
+        "rating": 4.5,
+        "rating_delta": 0
+      }
+    },
+    {
+      "card": "app_rating_changed",
+      "device": "app.three",
+      "tokens": {
+        "rating": 3,
+        "rating_delta": 0
+      }
+    },
+    {
+      "card": "app_rating_changed",
+      "device": "org.app",
+      "tokens": {
+        "rating": 4.8,
+        "rating_delta": 0
+      }
+    },
+    {
+      "card": "app_test_build_crashes_changed",
+      "device": "app.one",
+      "tokens": {
+        "crashes": 1,
+        "crashes_delta": 1
+      }
+    },
+    {
+      "card": "app_test_build_crashes_changed",
+      "device": "app.three",
+      "tokens": {
+        "crashes": 0,
+        "crashes_delta": 0
+      }
+    },
+    {
+      "card": "app_test_build_crashes_changed",
+      "device": "app.three",
+      "tokens": {
+        "crashes": 0,
+        "crashes_delta": 0
+      }
+    },
+    {
+      "card": "app_test_build_crashes_changed",
+      "device": "org.app",
+      "tokens": {
+        "crashes": 7,
+        "crashes_delta": 7
+      }
+    },
+    {
+      "card": "app_test_build_state_changed",
+      "device": "app.five",
+      "tokens": {
+        "state": "live"
+      }
+    },
+    {
+      "card": "app_test_build_state_changed",
+      "device": "app.one",
+      "tokens": {
+        "state": "test"
+      }
+    },
+    {
+      "card": "app_test_build_state_changed",
+      "device": "app.two",
+      "tokens": {
+        "state": "test"
+      }
+    },
+    {
+      "card": "app_test_build_state_changed",
+      "device": "org.app",
+      "tokens": {
+        "state": "live"
+      }
+    },
+    {
+      "card": "app_test_version_changed",
+      "device": "app.five",
+      "tokens": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "card": "app_test_version_changed",
+      "device": "app.one",
+      "tokens": {
+        "version": "1.3.0"
+      }
+    },
+    {
+      "card": "app_test_version_changed",
+      "device": "app.three",
+      "tokens": {
+        "version": "none"
+      }
+    },
+    {
+      "card": "app_test_version_changed",
+      "device": "app.three",
+      "tokens": {
+        "version": "none"
+      }
+    },
+    {
+      "card": "app_test_version_changed",
+      "device": "app.two",
+      "tokens": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "card": "app_test_version_changed",
+      "device": "org.app",
+      "tokens": {
+        "version": "3.1.0"
+      }
+    }
+  ],
+  "errors": 0,
+  "tokens": {
+    "total_cloud_installs": 630,
+    "total_installs": 1175,
+    "total_local_installs": 545
+  },
+  "settings": {
+    "apps": [
+      {
+        "deleted": false,
+        "id": "app.one",
+        "installs": 100,
+        "installsCloud": 30,
+        "installsLocal": 70,
+        "liveBuild": {
+          "_id": "b10",
+          "brandColor": "#123456",
+          "crashes": 3,
+          "icon": "/icons/10.svg",
+          "id": 10,
+          "imageLarge": "/images/10-large.png",
+          "imageSmall": "/images/10-small.png",
+          "installs": 90,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "App One",
+            "nl": "App Een"
+          },
+          "state": "live",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "1.2.0"
+        },
+        "liveBuildUpdatedAt": "2026-10-22T10:00:00.000Z",
+        "liveVersion": "1.2.0",
+        "rating": 4.5,
+        "testBuild": {
+          "_id": "b11",
+          "brandColor": "#123456",
+          "crashes": 1,
+          "icon": "/icons/11.svg",
+          "id": 11,
+          "imageLarge": "/images/11-large.png",
+          "imageSmall": "/images/11-small.png",
+          "installs": 10,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "App One",
+            "nl": "App Een"
+          },
+          "state": "test",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "1.3.0"
+        },
+        "testBuildUpdatedAt": "2026-10-30T10:00:00.000Z",
+        "testVersion": "1.3.0"
+      },
+      {
+        "deleted": false,
+        "id": "app.two",
+        "installs": 5,
+        "installsCloud": 0,
+        "installsLocal": 5,
+        "liveBuild": null,
+        "liveVersion": null,
+        "rating": null,
+        "testBuild": {
+          "_id": "b3",
+          "brandColor": "#123456",
+          "crashes": 0,
+          "icon": "/icons/3.svg",
+          "id": 3,
+          "imageLarge": "/images/3-large.png",
+          "imageSmall": "/images/3-small.png",
+          "installs": 5,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "App Two"
+          },
+          "state": "test",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "0.1.0"
+        },
+        "testVersion": "0.1.0"
+      },
+      {
+        "deleted": false,
+        "id": "app.three",
+        "installs": 50,
+        "installsCloud": 0,
+        "installsLocal": 50,
+        "liveBuild": {
+          "_id": "b7",
+          "brandColor": "#123456",
+          "crashes": 0,
+          "icon": "/icons/7.svg",
+          "id": 7,
+          "imageLarge": "/images/7-large.png",
+          "imageSmall": "/images/7-small.png",
+          "installs": 50,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "App Three"
+          },
+          "state": "live",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "2.0.0"
+        },
+        "liveBuildUpdatedAt": "2026-07-24T10:00:00.000Z",
+        "liveVersion": "2.0.0",
+        "rating": 3,
+        "testBuild": null,
+        "testVersion": null
+      },
+      {
+        "deleted": false,
+        "id": "org.app",
+        "installs": 1000,
+        "installsCloud": 600,
+        "installsLocal": 400,
+        "liveBuild": {
+          "_id": "b2",
+          "brandColor": "#123456",
+          "crashes": 7,
+          "icon": "/icons/2.svg",
+          "id": 2,
+          "imageLarge": "/images/2-large.png",
+          "imageSmall": "/images/2-small.png",
+          "installs": 1000,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "Org App"
+          },
+          "state": "live",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "3.1.0"
+        },
+        "liveBuildUpdatedAt": "2026-10-02T10:00:00.000Z",
+        "liveVersion": "3.1.0",
+        "organization": {
+          "id": "org1",
+          "name": "Org One"
+        },
+        "rating": 4.8,
+        "testBuild": {
+          "_id": "b2",
+          "brandColor": "#123456",
+          "crashes": 7,
+          "icon": "/icons/2.svg",
+          "id": 2,
+          "imageLarge": "/images/2-large.png",
+          "imageSmall": "/images/2-small.png",
+          "installs": 1000,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "Org App"
+          },
+          "state": "live",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "3.1.0"
+        },
+        "testVersion": "3.1.0"
+      },
+      {
+        "deleted": false,
+        "id": "app.five",
+        "installs": 20,
+        "installsCloud": 0,
+        "installsLocal": 20,
+        "liveBuild": {
+          "_id": "b1",
+          "brandColor": "#123456",
+          "crashes": 0,
+          "icon": "/icons/1.svg",
+          "id": 1,
+          "imageLarge": "/images/1-large.png",
+          "imageSmall": "/images/1-small.png",
+          "installs": 20,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "App Five"
+          },
+          "state": "live",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "1.0.0"
+        },
+        "liveBuildUpdatedAt": "2026-10-27T10:00:00.000Z",
+        "liveVersion": "1.0.0",
+        "rating": 5,
+        "testBuild": {
+          "_id": "b1",
+          "brandColor": "#123456",
+          "crashes": 0,
+          "icon": "/icons/1.svg",
+          "id": 1,
+          "imageLarge": "/images/1-large.png",
+          "imageSmall": "/images/1-small.png",
+          "installs": 20,
+          "installsCloud": 0,
+          "installsLocal": 0,
+          "name": {
+            "en": "App Five"
+          },
+          "state": "live",
+          "stateChangedAt": "2026-10-12T10:00:00.000Z",
+          "version": "1.0.0"
+        },
+        "testVersion": "1.0.0"
+      }
+    ],
+    "include_organization_apps": true,
+    "personal_access_tokens": [
+      {
+        "email": "a@example.com",
+        "id": "pA",
+        "token": "tokA",
+        "userId": "userA",
+        "username": "Alice A"
+      },
+      {
+        "avatarUrl": "https://x/b.png",
+        "email": "b@example.com",
+        "id": "pB",
+        "lastCheckOk": true,
+        "lastCheckedAt": "2026-11-01T10:00:00.000Z",
+        "token": "tokB",
+        "userId": "userB",
+        "username": "Bob B"
+      }
+    ],
+    "polling_frequency": 15,
+    "total_cloud_installs": 630,
+    "total_installs": 1175,
+    "total_local_installs": 545,
+    "totals_include_organization_apps": true
+  },
+  "devices": {
+    "app": [
+      {
+        "id": "app.one",
+        "name": "App One",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_owner": "Alice A",
+          "build_count": 3,
+          "device_count": 70,
+          "installs": 100,
+          "installs_cloud": 30,
+          "installs_local": 70,
+          "installs_trend_7d": 1,
+          "live_build_age_days": 10,
+          "live_build_crashes": 3,
+          "live_build_installs": 90,
+          "live_version": "1.2.0",
+          "rating": 4.5,
+          "suggestions_count": 2,
+          "test_build_crashes": 1,
+          "test_build_installs": 10,
+          "test_build_state": "test",
+          "test_version": "1.3.0",
+          "total_crashes": 6
+        },
+        "options": {},
+        "store": {
+          "id": "app.one",
+          "last_crash_seen_at": "2026-10-27T10:00:00.000Z",
+          "max_build_id": 11,
+          "pat_id": "pA",
+          "seen_suggestion_ids": [
+            "s1",
+            "s2"
+          ]
+        }
+      },
+      {
+        "id": "app.two",
+        "name": "App Two",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_owner": "Alice A",
+          "build_count": 1,
+          "device_count": 0,
+          "installs": 5,
+          "installs_cloud": 0,
+          "installs_local": 5,
+          "installs_trend_7d": null,
+          "live_build_age_days": 0,
+          "live_build_crashes": 0,
+          "live_build_installs": 0,
+          "live_version": "none",
+          "rating": null,
+          "suggestions_count": 0,
+          "test_build_crashes": 0,
+          "test_build_installs": 5,
+          "test_build_state": "test",
+          "test_version": "0.1.0",
+          "total_crashes": 0
+        },
+        "options": {},
+        "store": {
+          "id": "app.two",
+          "max_build_id": 3,
+          "pat_id": "pA",
+          "seen_suggestion_ids": []
+        }
+      },
+      {
+        "id": "app.three",
+        "name": "App Three",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_owner": "Alice A",
+          "build_count": 1,
+          "device_count": 3,
+          "installs": 50,
+          "installs_cloud": 0,
+          "installs_local": 50,
+          "installs_trend_7d": 0.5,
+          "live_build_age_days": 100,
+          "live_build_crashes": 0,
+          "live_build_installs": 50,
+          "live_version": "2.0.0",
+          "rating": 3,
+          "suggestions_count": 0,
+          "test_build_crashes": 0,
+          "test_build_installs": 0,
+          "test_build_state": "none",
+          "test_version": "none",
+          "total_crashes": 0
+        },
+        "options": {},
+        "store": {
+          "id": "app.three",
+          "max_build_id": 7,
+          "pat_id": "pA",
+          "seen_suggestion_ids": []
+        }
+      },
+      {
+        "id": "org.app",
+        "name": "Org App",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_owner": "Org One",
+          "build_count": 1,
+          "device_count": 159,
+          "installs": 1000,
+          "installs_cloud": 600,
+          "installs_local": 400,
+          "installs_trend_7d": 2,
+          "live_build_age_days": 30,
+          "live_build_crashes": 7,
+          "live_build_installs": 1000,
+          "live_version": "3.1.0",
+          "rating": 4.8,
+          "suggestions_count": 1,
+          "test_build_crashes": 7,
+          "test_build_installs": 1000,
+          "test_build_state": "live",
+          "test_version": "3.1.0",
+          "total_crashes": 7
+        },
+        "options": {},
+        "store": {
+          "id": "org.app",
+          "last_crash_seen_at": "2026-10-30T10:00:00.000Z",
+          "max_build_id": 2,
+          "pat_id": "pB",
+          "seen_suggestion_ids": [
+            "o1"
+          ]
+        }
+      },
+      {
+        "id": "app.five",
+        "name": "App Five",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_owner": "Bob B",
+          "build_count": 1,
+          "device_count": 0,
+          "installs": 20,
+          "installs_cloud": 0,
+          "installs_local": 20,
+          "installs_trend_7d": 1,
+          "live_build_age_days": 5,
+          "live_build_crashes": 0,
+          "live_build_installs": 20,
+          "live_version": "1.0.0",
+          "rating": 5,
+          "suggestions_count": 0,
+          "test_build_crashes": 0,
+          "test_build_installs": 20,
+          "test_build_state": "live",
+          "test_version": "1.0.0",
+          "total_crashes": 0
+        },
+        "options": {},
+        "store": {
+          "id": "app.five",
+          "max_build_id": 1,
+          "pat_id": "pB",
+          "seen_suggestion_ids": []
+        }
+      }
+    ],
+    "overview": [
+      {
+        "id": "overview-userA",
+        "name": "Overview A",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_count": 3,
+          "installs": 155,
+          "installs.app.one": 100,
+          "installs.app.three": 50,
+          "installs.app.two": 5,
+          "installs_cloud": 30,
+          "installs_local": 125
+        },
+        "options": {
+          "installs.app.one": {
+            "title": {
+              "en": "App One"
+            }
+          },
+          "installs.app.three": {
+            "title": {
+              "en": "App Three"
+            }
+          },
+          "installs.app.two": {
+            "title": {
+              "en": "App Two"
+            }
+          }
+        },
+        "store": {
+          "apps": [
+            {
+              "cloud": 30,
+              "id": "app.one",
+              "installs": 100,
+              "local": 70,
+              "name": "App One",
+              "rating": 4.5
+            },
+            {
+              "cloud": 0,
+              "id": "app.three",
+              "installs": 50,
+              "local": 50,
+              "name": "App Three",
+              "rating": 3
+            },
+            {
+              "cloud": 0,
+              "id": "app.two",
+              "installs": 5,
+              "local": 5,
+              "name": "App Two",
+              "rating": 0
+            }
+          ],
+          "id": "userA",
+          "organization_ids": [],
+          "pat_id": "pA",
+          "widget_app_install_history_v1": {
+            "app.one": [
+              {
+                "t": 1793523600000,
+                "v": 100
+              }
+            ],
+            "app.three": [
+              {
+                "t": 1793523600000,
+                "v": 50
+              }
+            ],
+            "app.two": [
+              {
+                "t": 1793523600000,
+                "v": 5
+              }
+            ]
+          },
+          "widget_apps_v1": [
+            {
+              "brandColor": "#123456",
+              "buildCount": 3,
+              "changelog": "Fixed things",
+              "cloud": 30,
+              "deviceCount": 70,
+              "hasDeveloperData": true,
+              "hasRating": true,
+              "iconUrl": "https://apps-api.athom.com/icons/10.svg",
+              "id": "app.one",
+              "imageLarge": "https://apps-api.athom.com/images/10-large.png",
+              "installs": 100,
+              "latestBuild": {
+                "date": "2026-10-30T10:00:00.000Z",
+                "id": 11,
+                "state": "test",
+                "version": "1.3.0"
+              },
+              "latestSuggestion": {
+                "createdAt": "2026-10-31T10:00:00.000Z",
+                "id": "s2",
+                "text": "Support Zigbee"
+              },
+              "liveBuildAgeDays": 10,
+              "liveBuildInstalls": 90,
+              "liveState": "live",
+              "liveVersion": "1.2.0",
+              "local": 70,
+              "name": "App One",
+              "organization": null,
+              "owner": "Alice A",
+              "rating": 4.5,
+              "suggestionsCount": 2,
+              "testBuildInstalls": 10,
+              "testState": "test",
+              "testVersion": "1.3.0"
+            },
+            {
+              "brandColor": "#123456",
+              "buildCount": 1,
+              "changelog": "Initial",
+              "cloud": 0,
+              "deviceCount": 3,
+              "hasDeveloperData": true,
+              "hasRating": true,
+              "iconUrl": "https://apps-api.athom.com/icons/7.svg",
+              "id": "app.three",
+              "imageLarge": "https://apps-api.athom.com/images/7-large.png",
+              "installs": 50,
+              "latestBuild": {
+                "date": "2026-07-24T10:00:00.000Z",
+                "id": 7,
+                "state": "live",
+                "version": "2.0.0"
+              },
+              "latestSuggestion": null,
+              "liveBuildAgeDays": 100,
+              "liveBuildInstalls": 50,
+              "liveState": "live",
+              "liveVersion": "2.0.0",
+              "local": 50,
+              "name": "App Three",
+              "organization": null,
+              "owner": "Alice A",
+              "rating": 3,
+              "suggestionsCount": 0,
+              "testBuildInstalls": 0,
+              "testState": "",
+              "testVersion": ""
+            },
+            {
+              "brandColor": "#123456",
+              "buildCount": 1,
+              "changelog": "",
+              "cloud": 0,
+              "deviceCount": 0,
+              "hasDeveloperData": true,
+              "hasRating": false,
+              "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+              "id": "app.two",
+              "imageLarge": "https://apps-api.athom.com/images/3-large.png",
+              "installs": 5,
+              "latestBuild": {
+                "date": "2026-10-28T10:00:00.000Z",
+                "id": 3,
+                "state": "test",
+                "version": "0.1.0"
+              },
+              "latestSuggestion": null,
+              "liveBuildAgeDays": 0,
+              "liveBuildInstalls": 0,
+              "liveState": "",
+              "liveVersion": "",
+              "local": 5,
+              "name": "App Two",
+              "organization": null,
+              "owner": "Alice A",
+              "rating": 0,
+              "suggestionsCount": 0,
+              "testBuildInstalls": 5,
+              "testState": "test",
+              "testVersion": "0.1.0"
+            }
+          ],
+          "widget_developer_data_v1": {
+            "apps": {
+              "app.one": {
+                "buildCount": 3,
+                "changelog": "Fixed things",
+                "deviceCount": 70,
+                "driverCounts": {
+                  "receiver": 69,
+                  "speaker": 1
+                },
+                "failed": [],
+                "installStats": [
+                  {
+                    "t": 1790553600000,
+                    "v": 65
+                  },
+                  {
+                    "t": 1790640000000,
+                    "v": 66
+                  },
+                  {
+                    "t": 1790726400000,
+                    "v": 67
+                  },
+                  {
+                    "t": 1790812800000,
+                    "v": 68
+                  },
+                  {
+                    "t": 1790899200000,
+                    "v": 69
+                  },
+                  {
+                    "t": 1790985600000,
+                    "v": 70
+                  },
+                  {
+                    "t": 1791072000000,
+                    "v": 71
+                  },
+                  {
+                    "t": 1791158400000,
+                    "v": 72
+                  },
+                  {
+                    "t": 1791244800000,
+                    "v": 73
+                  },
+                  {
+                    "t": 1791331200000,
+                    "v": 74
+                  },
+                  {
+                    "t": 1791417600000,
+                    "v": 75
+                  },
+                  {
+                    "t": 1791504000000,
+                    "v": 76
+                  },
+                  {
+                    "t": 1791590400000,
+                    "v": 77
+                  },
+                  {
+                    "t": 1791676800000,
+                    "v": 78
+                  },
+                  {
+                    "t": 1791763200000,
+                    "v": 79
+                  },
+                  {
+                    "t": 1791849600000,
+                    "v": 80
+                  },
+                  {
+                    "t": 1791936000000,
+                    "v": 81
+                  },
+                  {
+                    "t": 1792022400000,
+                    "v": 82
+                  },
+                  {
+                    "t": 1792108800000,
+                    "v": 83
+                  },
+                  {
+                    "t": 1792195200000,
+                    "v": 84
+                  },
+                  {
+                    "t": 1792281600000,
+                    "v": 85
+                  },
+                  {
+                    "t": 1792368000000,
+                    "v": 86
+                  },
+                  {
+                    "t": 1792454400000,
+                    "v": 87
+                  },
+                  {
+                    "t": 1792540800000,
+                    "v": 88
+                  },
+                  {
+                    "t": 1792627200000,
+                    "v": 89
+                  },
+                  {
+                    "t": 1792713600000,
+                    "v": 90
+                  },
+                  {
+                    "t": 1792800000000,
+                    "v": 91
+                  },
+                  {
+                    "t": 1792886400000,
+                    "v": 92
+                  },
+                  {
+                    "t": 1792972800000,
+                    "v": 93
+                  },
+                  {
+                    "t": 1793059200000,
+                    "v": 94
+                  },
+                  {
+                    "t": 1793145600000,
+                    "v": 95
+                  },
+                  {
+                    "t": 1793232000000,
+                    "v": 96
+                  },
+                  {
+                    "t": 1793318400000,
+                    "v": 97
+                  },
+                  {
+                    "t": 1793404800000,
+                    "v": 98
+                  },
+                  {
+                    "t": 1793491200000,
+                    "v": 99
+                  }
+                ],
+                "latestBuild": {
+                  "date": "2026-10-30T10:00:00.000Z",
+                  "id": 11,
+                  "state": "test",
+                  "version": "1.3.0"
+                },
+                "latestSuggestion": {
+                  "createdAt": "2026-10-31T10:00:00.000Z",
+                  "id": "s2",
+                  "text": "Support Zigbee"
+                },
+                "liveBuild": {
+                  "date": "2026-10-20T10:00:00.000Z",
+                  "id": 10,
+                  "state": "live",
+                  "version": "1.2.0"
+                },
+                "recentBuilds": [
+                  {
+                    "createdAt": "2026-10-30T10:00:00.000Z",
+                    "id": 11,
+                    "state": "test",
+                    "version": "1.3.0"
+                  },
+                  {
+                    "createdAt": "2026-10-20T10:00:00.000Z",
+                    "id": 10,
+                    "state": "live",
+                    "version": "1.2.0"
+                  },
+                  {
+                    "createdAt": "2026-09-22T10:00:00.000Z",
+                    "id": 9,
+                    "state": "archived",
+                    "version": "1.1.0"
+                  }
+                ],
+                "recentSuggestions": [
+                  {
+                    "createdAt": "2026-10-31T10:00:00.000Z",
+                    "id": "s2",
+                    "text": "Support Zigbee"
+                  },
+                  {
+                    "createdAt": "2026-10-29T10:00:00.000Z",
+                    "id": "s1",
+                    "text": "Add dark mode"
+                  }
+                ],
+                "suggestionsCount": 2,
+                "testBuild": {
+                  "date": "2026-10-30T10:00:00.000Z",
+                  "id": 11,
+                  "state": "test",
+                  "version": "1.3.0"
+                }
+              },
+              "app.three": {
+                "buildCount": 1,
+                "changelog": "Initial",
+                "deviceCount": 3,
+                "driverCounts": {
+                  "sensor": 3
+                },
+                "failed": [],
+                "installStats": [
+                  {
+                    "t": 1793145600000,
+                    "v": 48
+                  },
+                  {
+                    "t": 1793232000000,
+                    "v": 48.5
+                  },
+                  {
+                    "t": 1793318400000,
+                    "v": 49
+                  },
+                  {
+                    "t": 1793404800000,
+                    "v": 49.5
+                  },
+                  {
+                    "t": 1793491200000,
+                    "v": 50
+                  }
+                ],
+                "latestBuild": {
+                  "date": "2026-07-24T10:00:00.000Z",
+                  "id": 7,
+                  "state": "live",
+                  "version": "2.0.0"
+                },
+                "latestSuggestion": null,
+                "liveBuild": {
+                  "date": "2026-07-24T10:00:00.000Z",
+                  "id": 7,
+                  "state": "live",
+                  "version": "2.0.0"
+                },
+                "recentBuilds": [
+                  {
+                    "createdAt": "2026-07-24T10:00:00.000Z",
+                    "id": 7,
+                    "state": "live",
+                    "version": "2.0.0"
+                  }
+                ],
+                "recentSuggestions": [],
+                "suggestionsCount": 0,
+                "testBuild": null
+              },
+              "app.two": {
+                "buildCount": 1,
+                "changelog": "",
+                "deviceCount": 0,
+                "driverCounts": {},
+                "failed": [],
+                "installStats": [],
+                "latestBuild": {
+                  "date": "2026-10-28T10:00:00.000Z",
+                  "id": 3,
+                  "state": "test",
+                  "version": "0.1.0"
+                },
+                "latestSuggestion": null,
+                "liveBuild": null,
+                "recentBuilds": [
+                  {
+                    "createdAt": "2026-10-28T10:00:00.000Z",
+                    "id": 3,
+                    "state": "test",
+                    "version": "0.1.0"
+                  }
+                ],
+                "recentSuggestions": [],
+                "suggestionsCount": 0,
+                "testBuild": {
+                  "date": "2026-10-28T10:00:00.000Z",
+                  "id": 3,
+                  "state": "test",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "updatedAt": 1793527200000
+          },
+          "widget_install_history_v1": [
+            {
+              "t": 1793527200000,
+              "v": 155
+            }
+          ],
+          "widget_last_sync_v1": 1793527200000
+        }
+      },
+      {
+        "id": "overview-userB",
+        "name": "Overview B",
+        "available": true,
+        "unavailableMessage": null,
+        "capabilities": {
+          "app_count": 2,
+          "installs": 1020,
+          "installs.app.five": 20,
+          "installs.org.app": 1000,
+          "installs_cloud": 600,
+          "installs_local": 420
+        },
+        "options": {
+          "installs.app.five": {
+            "title": {
+              "en": "App Five"
+            }
+          },
+          "installs.org.app": {
+            "title": {
+              "en": "Org App"
+            }
+          }
+        },
+        "store": {
+          "apps": [
+            {
+              "cloud": 0,
+              "id": "app.five",
+              "installs": 20,
+              "local": 20,
+              "name": "App Five",
+              "rating": 5
+            },
+            {
+              "cloud": 600,
+              "id": "org.app",
+              "installs": 1000,
+              "local": 400,
+              "name": "Org App",
+              "rating": 4.8
+            }
+          ],
+          "id": "userB",
+          "pat_id": "pB",
+          "widget_app_install_history_v1": {
+            "app.five": [
+              {
+                "t": 1793523600000,
+                "v": 20
+              }
+            ],
+            "org.app": [
+              {
+                "t": 1793523600000,
+                "v": 1000
+              }
+            ]
+          },
+          "widget_apps_v1": [
+            {
+              "brandColor": "#123456",
+              "buildCount": 1,
+              "changelog": "First",
+              "cloud": 0,
+              "deviceCount": 0,
+              "hasDeveloperData": true,
+              "hasRating": true,
+              "iconUrl": "https://apps-api.athom.com/icons/1.svg",
+              "id": "app.five",
+              "imageLarge": "https://apps-api.athom.com/images/1-large.png",
+              "installs": 20,
+              "latestBuild": {
+                "date": "2026-10-27T10:00:00.000Z",
+                "id": 1,
+                "state": "live",
+                "version": "1.0.0"
+              },
+              "latestSuggestion": null,
+              "liveBuildAgeDays": 5,
+              "liveBuildInstalls": 20,
+              "liveState": "live",
+              "liveVersion": "1.0.0",
+              "local": 20,
+              "name": "App Five",
+              "organization": null,
+              "owner": "Bob B",
+              "rating": 5,
+              "suggestionsCount": 0,
+              "testBuildInstalls": 20,
+              "testState": "live",
+              "testVersion": "1.0.0"
+            },
+            {
+              "brandColor": "#123456",
+              "buildCount": 1,
+              "changelog": "Org release",
+              "cloud": 600,
+              "deviceCount": 159,
+              "hasDeveloperData": true,
+              "hasRating": true,
+              "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+              "id": "org.app",
+              "imageLarge": "https://apps-api.athom.com/images/2-large.png",
+              "installs": 1000,
+              "latestBuild": {
+                "date": "2026-10-02T10:00:00.000Z",
+                "id": 2,
+                "state": "live",
+                "version": "3.1.0"
+              },
+              "latestSuggestion": {
+                "createdAt": "2026-10-23T10:00:00.000Z",
+                "id": "o1",
+                "text": "Org idea"
+              },
+              "liveBuildAgeDays": 30,
+              "liveBuildInstalls": 1000,
+              "liveState": "live",
+              "liveVersion": "3.1.0",
+              "local": 400,
+              "name": "Org App",
+              "organization": {
+                "id": "org1",
+                "name": "Org One"
+              },
+              "owner": "Org One",
+              "rating": 4.8,
+              "suggestionsCount": 1,
+              "testBuildInstalls": 1000,
+              "testState": "live",
+              "testVersion": "3.1.0"
+            }
+          ],
+          "widget_developer_data_v1": {
+            "apps": {
+              "app.five": {
+                "buildCount": 1,
+                "changelog": "First",
+                "deviceCount": 0,
+                "driverCounts": {},
+                "failed": [],
+                "installStats": [
+                  {
+                    "t": 1792713600000,
+                    "v": 10
+                  },
+                  {
+                    "t": 1792800000000,
+                    "v": 11
+                  },
+                  {
+                    "t": 1792886400000,
+                    "v": 12
+                  },
+                  {
+                    "t": 1792972800000,
+                    "v": 13
+                  },
+                  {
+                    "t": 1793059200000,
+                    "v": 14
+                  },
+                  {
+                    "t": 1793145600000,
+                    "v": 15
+                  },
+                  {
+                    "t": 1793232000000,
+                    "v": 16
+                  },
+                  {
+                    "t": 1793318400000,
+                    "v": 17
+                  },
+                  {
+                    "t": 1793404800000,
+                    "v": 18
+                  },
+                  {
+                    "t": 1793491200000,
+                    "v": 19
+                  }
+                ],
+                "latestBuild": {
+                  "date": "2026-10-27T10:00:00.000Z",
+                  "id": 1,
+                  "state": "live",
+                  "version": "1.0.0"
+                },
+                "latestSuggestion": null,
+                "liveBuild": {
+                  "date": "2026-10-27T10:00:00.000Z",
+                  "id": 1,
+                  "state": "live",
+                  "version": "1.0.0"
+                },
+                "recentBuilds": [
+                  {
+                    "createdAt": "2026-10-27T10:00:00.000Z",
+                    "id": 1,
+                    "state": "live",
+                    "version": "1.0.0"
+                  }
+                ],
+                "recentSuggestions": [],
+                "suggestionsCount": 0,
+                "testBuild": {
+                  "date": "2026-10-27T10:00:00.000Z",
+                  "id": 1,
+                  "state": "live",
+                  "version": "1.0.0"
+                }
+              },
+              "org.app": {
+                "buildCount": 1,
+                "changelog": "Org release",
+                "deviceCount": 159,
+                "driverCounts": {
+                  "thing": 159
+                },
+                "failed": [],
+                "installStats": [
+                  {
+                    "t": 1790553600000,
+                    "v": 950
+                  },
+                  {
+                    "t": 1790640000000,
+                    "v": 952
+                  },
+                  {
+                    "t": 1790726400000,
+                    "v": 954
+                  },
+                  {
+                    "t": 1790812800000,
+                    "v": 956
+                  },
+                  {
+                    "t": 1790899200000,
+                    "v": 958
+                  },
+                  {
+                    "t": 1790985600000,
+                    "v": 960
+                  },
+                  {
+                    "t": 1791072000000,
+                    "v": 962
+                  },
+                  {
+                    "t": 1791158400000,
+                    "v": 964
+                  },
+                  {
+                    "t": 1791244800000,
+                    "v": 966
+                  },
+                  {
+                    "t": 1791331200000,
+                    "v": 968
+                  },
+                  {
+                    "t": 1791417600000,
+                    "v": 970
+                  },
+                  {
+                    "t": 1791504000000,
+                    "v": 972
+                  },
+                  {
+                    "t": 1791590400000,
+                    "v": 974
+                  },
+                  {
+                    "t": 1791676800000,
+                    "v": 976
+                  },
+                  {
+                    "t": 1791763200000,
+                    "v": 978
+                  },
+                  {
+                    "t": 1791849600000,
+                    "v": 980
+                  },
+                  {
+                    "t": 1791936000000,
+                    "v": 982
+                  },
+                  {
+                    "t": 1792022400000,
+                    "v": 984
+                  },
+                  {
+                    "t": 1792108800000,
+                    "v": 986
+                  },
+                  {
+                    "t": 1792195200000,
+                    "v": 988
+                  },
+                  {
+                    "t": 1792281600000,
+                    "v": 990
+                  },
+                  {
+                    "t": 1792368000000,
+                    "v": 992
+                  },
+                  {
+                    "t": 1792454400000,
+                    "v": 994
+                  },
+                  {
+                    "t": 1792540800000,
+                    "v": 996
+                  },
+                  {
+                    "t": 1792627200000,
+                    "v": 998
+                  },
+                  {
+                    "t": 1792713600000,
+                    "v": 1000
+                  },
+                  {
+                    "t": 1792800000000,
+                    "v": 1002
+                  },
+                  {
+                    "t": 1792886400000,
+                    "v": 1004
+                  },
+                  {
+                    "t": 1792972800000,
+                    "v": 1006
+                  },
+                  {
+                    "t": 1793059200000,
+                    "v": 1008
+                  },
+                  {
+                    "t": 1793145600000,
+                    "v": 1010
+                  },
+                  {
+                    "t": 1793232000000,
+                    "v": 1012
+                  },
+                  {
+                    "t": 1793318400000,
+                    "v": 1014
+                  },
+                  {
+                    "t": 1793404800000,
+                    "v": 1016
+                  },
+                  {
+                    "t": 1793491200000,
+                    "v": 1018
+                  }
+                ],
+                "latestBuild": {
+                  "date": "2026-10-02T10:00:00.000Z",
+                  "id": 2,
+                  "state": "live",
+                  "version": "3.1.0"
+                },
+                "latestSuggestion": {
+                  "createdAt": "2026-10-23T10:00:00.000Z",
+                  "id": "o1",
+                  "text": "Org idea"
+                },
+                "liveBuild": {
+                  "date": "2026-10-02T10:00:00.000Z",
+                  "id": 2,
+                  "state": "live",
+                  "version": "3.1.0"
+                },
+                "recentBuilds": [
+                  {
+                    "createdAt": "2026-10-02T10:00:00.000Z",
+                    "id": 2,
+                    "state": "live",
+                    "version": "3.1.0"
+                  }
+                ],
+                "recentSuggestions": [
+                  {
+                    "createdAt": "2026-10-23T10:00:00.000Z",
+                    "id": "o1",
+                    "text": "Org idea"
+                  }
+                ],
+                "suggestionsCount": 1,
+                "testBuild": {
+                  "date": "2026-10-02T10:00:00.000Z",
+                  "id": 2,
+                  "state": "live",
+                  "version": "3.1.0"
+                }
+              }
+            },
+            "updatedAt": 1793527200000
+          },
+          "widget_install_history_v1": [
+            {
+              "t": 1793527200000,
+              "v": 1020
+            }
+          ],
+          "widget_last_sync_v1": 1793527200000
+        }
+      }
+    ]
+  }
+}
