@@ -172,8 +172,7 @@
         "store": {
           "crash_check": {
             "buildId": 12,
-            "checkedAt": 1793528100000,
-            "crashes": 1
+            "etag": "W/\"86aecbda585d7f0a4a6f07409c3ea1917f4d8021\""
           },
           "id": "app.one",
           "last_crash_seen_at": "2026-11-01T10:05:00.000Z",
@@ -215,8 +214,7 @@
         "store": {
           "crash_check": {
             "buildId": 3,
-            "checkedAt": 1793527200000,
-            "crashes": 0
+            "etag": "W/\"97d170e1550eee4afc0af065b78cda302a97674c\""
           },
           "id": "app.two",
           "max_build_id": 3,
@@ -253,8 +251,7 @@
         "store": {
           "crash_check": {
             "buildId": 7,
-            "checkedAt": 1793527200000,
-            "crashes": 0
+            "etag": "W/\"97d170e1550eee4afc0af065b78cda302a97674c\""
           },
           "id": "app.three",
           "max_build_id": 7,
@@ -291,8 +288,7 @@
         "store": {
           "crash_check": {
             "buildId": 2,
-            "checkedAt": 1793528100000,
-            "crashes": 8
+            "etag": "W/\"8aa2d7b22d4b1eac5cb39371cbde4a333bec5afa\""
           },
           "id": "org.app",
           "last_crash_seen_at": "2026-10-30T10:00:00.000Z",
@@ -332,8 +328,7 @@
         "store": {
           "crash_check": {
             "buildId": 1,
-            "checkedAt": 1793527200000,
-            "crashes": 0
+            "etag": "W/\"97d170e1550eee4afc0af065b78cda302a97674c\""
           },
           "id": "app.five",
           "max_build_id": 1,

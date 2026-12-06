@@ -12,24 +12,20 @@ import {
 import PatStore from "../../lib/PatStore";
 import AthomApi from "../../lib/AthomApi";
 import {collectGarbage} from "../../lib/memory";
-
-/** How long after a poll the App overview devices have usually finished too. */
-const GC_DELAY_MS = 30 * 1000;
 import ApiRegistry from "../../lib/ApiRegistry";
 import {appName, ownerLabelFor} from "../../lib/appUtils";
 import {services} from "../../lib/services";
 
-/**
- * The crash list of a build can be megabytes. It is only fetched when the
- * build or its crash count changed, and otherwise at most this often, for
- * logs users submit by hand (they don't raise the crash count).
- */
-export const CRASH_RECHECK_MS = 60 * 60 * 1000;
+/** How long after a poll the App overview devices have usually finished too. */
+const GC_DELAY_MS = 30 * 1000;
 
+/**
+ * The crash list of a build can be megabytes. Every poll asks for it with
+ * the etag of the last answer, so it only comes again when it changed.
+ */
 interface CrashCheck {
   buildId: number;
-  crashes: number | null;
-  checkedAt: number;
+  etag?: string;
 }
 
 /** The fields of an app the global triggers compare between polls. */
@@ -540,9 +536,7 @@ class AppDriver extends Driver {
 
     // Shared with the dashboard widgets, so they don't fetch the same data again.
     const details = await services(this.homey).details.fetch(api, appData);
-    const crashes = crashBuild && this.shouldFetchCrashes(device, crashBuild.id, crashBuild.crashes)
-        ? await this.fetchCrashes(api, appId, crashBuild.id, device, crashBuild.crashes)
-        : undefined;
+    const crashes = crashBuild ? await this.fetchCrashes(api, appId, crashBuild.id, device) : undefined;
 
     const extras: AppExtras = {
       suggestions: details.suggestions,
@@ -571,26 +565,24 @@ class AppDriver extends Driver {
     return extras;
   }
 
-  private shouldFetchCrashes(device: Device, buildId: number, crashes: number | undefined): boolean {
-    const last = device.getStoreValue('crash_check') as CrashCheck | null;
-    if (!last || last.buildId !== buildId) return true;
-    if (last.crashes !== (crashes ?? null)) return true;
-    return Date.now() - Number(last.checkedAt || 0) >= CRASH_RECHECK_MS;
-  }
-
-  /** The crash reports of a build; remembers the check when they could be read. */
+  /**
+   * The crash reports of a build, or undefined when they did not change
+   * since the last poll or could not be read.
+   */
   private async fetchCrashes(
       api: AthomApi,
       appId: string,
       buildId: number,
       device: Device,
-      crashCount: number | undefined,
   ): Promise<CrashReport[] | undefined> {
+    const last = device.getStoreValue('crash_check') as CrashCheck | null;
+    const etag = last?.buildId === buildId ? last.etag : undefined;
     try {
-      const crashes = await api.getBuildCrashes(appId, buildId);
-      const check: CrashCheck = {buildId, crashes: crashCount ?? null, checkedAt: Date.now()};
+      const result = await api.getBuildCrashes(appId, buildId, etag);
+      if (result.notModified) return undefined;
+      const check: CrashCheck = {buildId, etag: result.etag};
       await device.setStoreValue('crash_check', check);
-      return crashes;
+      return result.crashes;
     } catch (error) {
       this.error('Failed to fetch crash reports', error);
       return undefined;

@@ -7,6 +7,8 @@
  * a network does.
  */
 
+const crypto = require('crypto');
+
 const DAY = 24 * 60 * 60 * 1000;
 
 /** A JWT whose signature part names the token it was made for. */
@@ -35,7 +37,7 @@ class FakeAthom {
     if (this.AthomApi) this.AthomApi.prototype.send = this.original;
   }
 
-  /** Requests made since the last call, as "METHOD host path". */
+  /** Requests made since the last call, as "METHOD host path", plus " 304" when not modified. */
   takeRequests() {
     const requests = this.requests;
     this.requests = [];
@@ -45,16 +47,24 @@ class FakeAthom {
   handle(client, options, onText) {
     this.inflight++;
     const auth = String(options.headers?.authorization || '').replace(/^Bearer /, '');
-    this.requests.push(`${options.method} ${options.hostname} ${options.path}`);
+    const request = `${options.method} ${options.hostname} ${options.path}`;
     return new Promise((resolve, reject) => {
       setImmediate(() => {
         this.inflight--;
         try {
           const body = this.respond(options, auth);
           if (!body) throw new Error('Empty response body');
+          const etag = `W/"${crypto.createHash('sha1').update(body).digest('hex')}"`;
+          if (options.headers?.['if-none-match'] === etag) {
+            this.requests.push(`${request} 304`);
+            resolve({status: 304, etag});
+            return;
+          }
+          this.requests.push(request);
           for (let i = 0; i < body.length; i += FakeAthom.CHUNK) onText(body.slice(i, i + FakeAthom.CHUNK));
-          resolve();
+          resolve({status: 200, etag});
         } catch (error) {
+          this.requests.push(request);
           reject(error);
         }
       });

@@ -117,6 +117,17 @@ export interface CrashReport {
   updatedAt: string;
 }
 
+/** The crash reports of a build, or that they did not change since `etag`. */
+export type CrashList =
+    | { notModified: true, etag: string }
+    | { notModified: false, etag?: string, crashes: CrashReport[] };
+
+/** What a request answered besides its body. */
+interface SendResult {
+  status: number;
+  etag?: string;
+}
+
 export interface StatPoint {
   date: string;
   value: number | null;
@@ -264,9 +275,10 @@ export class AthomApi {
   /**
    * The crash reports of a build, read one at a time as they arrive: the
    * list has no paging and can be megabytes, and only the first line of
-   * every stack is kept.
+   * every stack is kept. With the etag of an earlier answer, the API sends
+   * nothing when the list did not change.
    */
-  public async getBuildCrashes(appId: string, buildId: number): Promise<CrashReport[]> {
+  public async getBuildCrashes(appId: string, buildId: number, etag?: string): Promise<CrashList> {
     const crashes: CrashReport[] = [];
     const reader = new JsonArrayReader((item) => {
       const crash = item as Partial<CrashReport>;
@@ -278,9 +290,14 @@ export class AthomApi {
         updatedAt: crash.updatedAt as string,
       });
     });
-    await this.authedSend(`/api/v1/app/${appId}/build/${buildId}/crash`, (text) => reader.write(text));
+    const result = await this.authedSend(
+        `/api/v1/app/${appId}/build/${buildId}/crash`,
+        (text) => reader.write(text),
+        etag ? {'if-none-match': etag} : {},
+    );
+    if (result.status === 304) return {notModified: true, etag: result.etag ?? etag as string};
     reader.end();
-    return crashes;
+    return {notModified: false, etag: result.etag, crashes};
   }
 
   public async getDriverStats(appId: string): Promise<Record<string, StatPoint[]>> {
@@ -299,13 +316,18 @@ export class AthomApi {
     return body;
   }
 
-  private async authedSend(path: string, onText: (text: string) => void): Promise<void> {
+  private async authedSend(
+      path: string,
+      onText: (text: string) => void,
+      headers: { [key: string]: string } = {},
+  ): Promise<SendResult> {
     const jwt = await this.getDelegatedJWT();
     return this.send({
       method: 'GET',
       hostname: 'apps-api.athom.com',
       path,
       headers: {
+        ...headers,
         'authorization': `Bearer ${jwt}`,
       },
     }, onText);
@@ -364,13 +386,20 @@ export class AthomApi {
   /**
    * Sends a request and hands the body to onText as it arrives, so a large
    * response never has to be in memory at once. Rejects on an error status
-   * or an empty body.
+   * or an empty body; 304 Not Modified resolves without a body.
    */
-  private send(options: RequestOptions, onText: (text: string) => void, redirects: number = 0): Promise<void> {
+  private send(options: RequestOptions, onText: (text: string) => void, redirects: number = 0): Promise<SendResult> {
     return new Promise((resolve, reject) => {
       const req = https.request({...options, agent}, (res: IncomingMessage) => {
         const status = res.statusCode;
         const location = res.headers.location;
+
+        const etag = typeof res.headers.etag === 'string' ? res.headers.etag : undefined;
+        if (status === 304) {
+          res.resume();
+          resolve({status, etag});
+          return;
+        }
 
         if (status !== undefined && status >= 300 && status < 400 && location && redirects < MAX_REDIRECTS) {
           res.resume();
@@ -416,7 +445,7 @@ export class AthomApi {
             return reject(new Error('Empty response body'));
           }
 
-          resolve();
+          resolve({status: status as number, etag});
         });
 
         res.on('error', reject);
