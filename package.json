@@ -8,7 +8,8 @@
   "scripts": {
     "homey-validate": "homey app validate --level verified",
     "homey-build": "homey app build",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "tsc && node --test test/*.test.js"
   },
   "dependencies": {
     "follow-redirects": "^1.15.3",

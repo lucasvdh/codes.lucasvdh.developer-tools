@@ -10,9 +10,40 @@ import {
   Suggestion,
 } from "../../lib/AthomApi";
 import PatStore from "../../lib/PatStore";
+import AthomApi from "../../lib/AthomApi";
+import {collectGarbage} from "../../lib/memory";
 import ApiRegistry from "../../lib/ApiRegistry";
 import {appName, ownerLabelFor} from "../../lib/appUtils";
 import {services} from "../../lib/services";
+
+/** How long after a poll the App overview devices have usually finished too. */
+const GC_DELAY_MS = 30 * 1000;
+
+/**
+ * The crash list of a build can be megabytes. Every poll asks for it with
+ * the etag of the last answer, so it only comes again when it changed.
+ */
+interface CrashCheck {
+  buildId: number;
+  etag?: string;
+}
+
+/** The fields of an app the global triggers compare between polls. */
+type CachedApp = Pick<AppData, 'id' | 'installs' | 'installsCloud' | 'installsLocal' | 'liveVersion' | 'testVersion' | 'deleted'>
+    & { testBuild?: { state: string } | null };
+
+function cachedApp(app: AppData): CachedApp {
+  return {
+    id: app.id,
+    installs: app.installs,
+    installsCloud: app.installsCloud,
+    installsLocal: app.installsLocal,
+    liveVersion: app.liveVersion,
+    testVersion: app.testVersion,
+    deleted: app.deleted,
+    testBuild: app.testBuild ? {state: app.testBuild.state} : app.testBuild,
+  };
+}
 
 interface AppExtras {
   suggestions?: Suggestion[];
@@ -27,6 +58,9 @@ interface AppExtras {
 
 class AppDriver extends Driver {
   private interval?: NodeJS.Timeout;
+  private polling?: Promise<void>;
+  private gcTimeout?: NodeJS.Timeout;
+  private pollAgain = false;
   private appInstallsChangedTrigger?: FlowCardTriggerDevice;
   private appInstallsCloudChangedTrigger?: FlowCardTriggerDevice;
   private appInstallsLocalChangedTrigger?: FlowCardTriggerDevice;
@@ -299,7 +333,37 @@ class AppDriver extends Driver {
     );
   }
 
-  private async updateDevices(tries: number = 3): Promise<void> {
+  /**
+   * Polls, but never twice at the same time: a poll asked for while one runs
+   * (a token was added, the frequency changed) runs right after it.
+   */
+  private updateDevices(): Promise<void> {
+    if (this.polling) {
+      this.pollAgain = true;
+      return this.polling;
+    }
+    this.polling = (async () => {
+      do {
+        this.pollAgain = false;
+        await this.poll();
+      } while (this.pollAgain);
+    })().finally(() => {
+      this.polling = undefined;
+      this.scheduleGarbageCollection();
+    });
+    return this.polling;
+  }
+
+  /** Gives the memory of a poll back right away instead of over many minutes. */
+  private scheduleGarbageCollection(): void {
+    if (this.gcTimeout) this.homey.clearTimeout(this.gcTimeout);
+    this.gcTimeout = this.homey.setTimeout(() => {
+      this.gcTimeout = undefined;
+      collectGarbage();
+    }, GC_DELAY_MS);
+  }
+
+  private async poll(tries: number = 3): Promise<void> {
     if (tries <= 0) {
       return;
     }
@@ -350,7 +414,7 @@ class AppDriver extends Driver {
     } catch (error) {
       this.error(error);
       await new Promise((resolve) => this.homey.setTimeout(resolve, 10000));
-      await this.updateDevices(tries - 1);
+      await this.poll(tries - 1);
     }
   }
 
@@ -367,14 +431,16 @@ class AppDriver extends Driver {
         patEntries.map((entry) => [entry.id, ownerLabelFor(entry)]),
     );
 
-    await Promise.all(Array.from(appsByPatId.entries()).flatMap(([patId, apps]) =>
-        apps.map(async (appData) => {
-          const extras = await this.processAppData(patId, appData, ownerLabelByPatId.get(patId));
-          if (extras) {
-            extrasMap.set(appData.id, extras);
-          }
-        }),
-    ));
+    // One app at a time: every app makes several calls, some of them large,
+    // and Homey counts the memory of the busiest moment.
+    for (const [patId, apps] of appsByPatId.entries()) {
+      for (const appData of apps) {
+        const extras = await this.processAppData(patId, appData, ownerLabelByPatId.get(patId));
+        if (extras) {
+          extrasMap.set(appData.id, {changelog: extras.changelog});
+        }
+      }
+    }
 
     // Totals over a partial list would drop and jump back on the next poll.
     if (!complete) {
@@ -409,7 +475,7 @@ class AppDriver extends Driver {
       return undefined;
     }
 
-    const extras = await this.fetchAppExtras(patId, appData);
+    const extras = await this.fetchAppExtras(patId, appData, device);
 
     try {
       await this.updateDeviceWithAppData(device, appData, extras.changelog);
@@ -459,7 +525,7 @@ class AppDriver extends Driver {
     }
   }
 
-  private async fetchAppExtras(patId: string, appData: AppData): Promise<AppExtras> {
+  private async fetchAppExtras(patId: string, appData: AppData, device: Device): Promise<AppExtras> {
     const api = this.apis.get(patId);
     if (!api) {
       return {};
@@ -469,11 +535,8 @@ class AppDriver extends Driver {
     const crashBuildVersion = appData.liveBuild ? appData.liveVersion : appData.testVersion;
 
     // Shared with the dashboard widgets, so they don't fetch the same data again.
-    const [details, crashes] = await Promise.all([
-      services(this.homey).details.fetch(api, appData),
-      Promise.allSettled([crashBuild ? api.getBuildCrashes(appId, crashBuild.id) : Promise.resolve([])])
-          .then(([result]) => result),
-    ]);
+    const details = await services(this.homey).details.fetch(api, appData);
+    const crashes = crashBuild ? await this.fetchCrashes(api, appId, crashBuild.id, device) : undefined;
 
     const extras: AppExtras = {
       suggestions: details.suggestions,
@@ -487,12 +550,10 @@ class AppDriver extends Driver {
     if (details.errors.installStats) this.error('Failed to fetch install stats', details.errors.installStats);
     if (details.errors.driverStats) this.error('Failed to fetch driver stats', details.errors.driverStats);
 
-    if (crashes.status === 'fulfilled') {
-      extras.crashes = crashes.value;
+    if (crashes) {
+      extras.crashes = crashes;
       extras.crashBuildId = crashBuild?.id;
       extras.crashBuildVersion = crashBuildVersion ?? undefined;
-    } else {
-      this.error('Failed to fetch crash reports', crashes.reason);
     }
 
     if (details.errors.liveBuild) {
@@ -502,6 +563,30 @@ class AppDriver extends Driver {
     }
 
     return extras;
+  }
+
+  /**
+   * The crash reports of a build, or undefined when they did not change
+   * since the last poll or could not be read.
+   */
+  private async fetchCrashes(
+      api: AthomApi,
+      appId: string,
+      buildId: number,
+      device: Device,
+  ): Promise<CrashReport[] | undefined> {
+    const last = device.getStoreValue('crash_check') as CrashCheck | null;
+    const etag = last?.buildId === buildId ? last.etag : undefined;
+    try {
+      const result = await api.getBuildCrashes(appId, buildId, etag);
+      if (result.notModified) return undefined;
+      const check: CrashCheck = {buildId, etag: result.etag};
+      await device.setStoreValue('crash_check', check);
+      return result.crashes;
+    } catch (error) {
+      this.error('Failed to fetch crash reports', error);
+      return undefined;
+    }
   }
 
   private localized(data: LocalizedData | undefined): string {
@@ -568,12 +653,12 @@ class AppDriver extends Driver {
       isGlobal: (app: AppData) => boolean,
   ): void {
     // Get the cached apps value from settings store
-    const cachedApps = this.homey.settings.get('apps') as AppData[];
+    const cachedApps = (this.homey.settings.get('apps') ?? []) as CachedApp[];
 
     // For each app check if the data is different from the cached values
     apps.forEach((appData: AppData) => {
       const name = appName(appData);
-      const cachedAppData = cachedApps.find((cachedAppData: AppData) => cachedAppData.id === appData.id) as AppData | undefined
+      const cachedAppData = cachedApps.find((cachedAppData) => cachedAppData.id === appData.id)
 
       // Compare cache data to latest data and trigger on changes
       if (cachedAppData && isGlobal(appData)) {
@@ -628,8 +713,8 @@ class AppDriver extends Driver {
       }
     });
 
-    // Update the settings value with the latest values
-    this.homey.settings.set('apps', apps);
+    // Only what the next poll compares; the full app objects are large.
+    this.homey.settings.set('apps', apps.map(cachedApp));
   }
 
   private isApiConfigured(): boolean {

@@ -1,4 +1,4 @@
-import {https} from "follow-redirects";
+import https from "https";
 import {IncomingMessage} from "http";
 
 interface RequestOptions {
@@ -6,8 +6,16 @@ interface RequestOptions {
   hostname: string;
   path: string;
   headers: { [key: string]: string };
-  maxRedirects: number;
 }
+
+const MAX_REDIRECTS = 5;
+
+/**
+ * One connection pool for every client. Few sockets, kept open between the
+ * calls of one poll: every TLS connection costs memory outside the JS heap,
+ * and Homey counts the highest point.
+ */
+const agent = new https.Agent({keepAlive: true, maxSockets: 2, maxFreeSockets: 2, timeout: 30 * 1000});
 
 export interface AppData {
   liveBuild: BuildData | null;
@@ -103,9 +111,21 @@ export interface BuildDetail {
 export interface CrashReport {
   count: number;
   homeyVersion?: string;
+  /** Only the first line of the stack: the full stacks of a build can be megabytes. */
   stack: string;
   createdAt: string;
   updatedAt: string;
+}
+
+/** The crash reports of a build, or that they did not change since `etag`. */
+export type CrashList =
+    | { notModified: true, etag: string }
+    | { notModified: false, etag?: string, crashes: CrashReport[] };
+
+/** What a request answered besides its body. */
+interface SendResult {
+  status: number;
+  etag?: string;
 }
 
 export interface StatPoint {
@@ -228,7 +248,6 @@ export class AthomApi {
       headers: {
         'authorization': `Bearer ${this.personalAccessToken}`,
       },
-      maxRedirects: 20,
     });
     const raw = JSON.parse(body) as RawUserResponse;
     return {
@@ -253,8 +272,32 @@ export class AthomApi {
     return JSON.parse(await this.authedGet(`/api/v1/app/${appId}/build/${buildId}`)) as BuildDetail;
   }
 
-  public async getBuildCrashes(appId: string, buildId: number): Promise<CrashReport[]> {
-    return JSON.parse(await this.authedGet(`/api/v1/app/${appId}/build/${buildId}/crash`)) as CrashReport[];
+  /**
+   * The crash reports of a build, read one at a time as they arrive: the
+   * list has no paging and can be megabytes, and only the first line of
+   * every stack is kept. With the etag of an earlier answer, the API sends
+   * nothing when the list did not change.
+   */
+  public async getBuildCrashes(appId: string, buildId: number, etag?: string): Promise<CrashList> {
+    const crashes: CrashReport[] = [];
+    const reader = new JsonArrayReader((item) => {
+      const crash = item as Partial<CrashReport>;
+      crashes.push({
+        count: crash.count as number,
+        homeyVersion: crash.homeyVersion,
+        stack: firstLine(crash.stack),
+        createdAt: crash.createdAt as string,
+        updatedAt: crash.updatedAt as string,
+      });
+    });
+    const result = await this.authedSend(
+        `/api/v1/app/${appId}/build/${buildId}/crash`,
+        (text) => reader.write(text),
+        etag ? {'if-none-match': etag} : {},
+    );
+    if (result.status === 304) return {notModified: true, etag: result.etag ?? etag as string};
+    reader.end();
+    return {notModified: false, etag: result.etag, crashes};
   }
 
   public async getDriverStats(appId: string): Promise<Record<string, StatPoint[]>> {
@@ -266,16 +309,28 @@ export class AthomApi {
   }
 
   private async authedGet(path: string): Promise<string> {
+    let body = '';
+    await this.authedSend(path, (text) => {
+      body += text;
+    });
+    return body;
+  }
+
+  private async authedSend(
+      path: string,
+      onText: (text: string) => void,
+      headers: { [key: string]: string } = {},
+  ): Promise<SendResult> {
     const jwt = await this.getDelegatedJWT();
-    return this.request({
+    return this.send({
       method: 'GET',
       hostname: 'apps-api.athom.com',
       path,
       headers: {
+        ...headers,
         'authorization': `Bearer ${jwt}`,
       },
-      maxRedirects: 20,
-    });
+    }, onText);
   }
 
   private async getDelegatedJWT(): Promise<string> {
@@ -290,7 +345,6 @@ export class AthomApi {
       headers: {
         'authorization': `Bearer ${this.personalAccessToken}`,
       },
-      maxRedirects: 20,
     });
 
     const jwt = JSON.parse(body) as string;
@@ -321,30 +375,77 @@ export class AthomApi {
     return undefined;
   }
 
-  private request(options: RequestOptions): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const req = https.request(options, (res: IncomingMessage) => {
-        const chunks: Buffer[] = [];
-        const status = res.statusCode;
+  private async request(options: RequestOptions): Promise<string> {
+    let body = '';
+    await this.send(options, (text) => {
+      body += text;
+    });
+    return body;
+  }
 
-        res.on('data', (chunk) => chunks.push(chunk));
+  /**
+   * Sends a request and hands the body to onText as it arrives, so a large
+   * response never has to be in memory at once. Rejects on an error status
+   * or an empty body; 304 Not Modified resolves without a body.
+   */
+  private send(options: RequestOptions, onText: (text: string) => void, redirects: number = 0): Promise<SendResult> {
+    return new Promise((resolve, reject) => {
+      const req = https.request({...options, agent}, (res: IncomingMessage) => {
+        const status = res.statusCode;
+        const location = res.headers.location;
+
+        const etag = typeof res.headers.etag === 'string' ? res.headers.etag : undefined;
+        if (status === 304) {
+          res.resume();
+          resolve({status, etag});
+          return;
+        }
+
+        if (status !== undefined && status >= 300 && status < 400 && location && redirects < MAX_REDIRECTS) {
+          res.resume();
+          const url = new URL(location, `https://${options.hostname}${options.path}`);
+          this.send({...options, hostname: url.hostname, path: `${url.pathname}${url.search}`}, onText, redirects + 1)
+              .then(resolve, reject);
+          return;
+        }
+
+        const ok = status !== undefined && status >= 200 && status < 300;
+        let empty = true;
+        let errorBody = '';
+        let failed = false;
+        res.setEncoding('utf8');
+
+        res.on('data', (text: string) => {
+          if (failed) return;
+          if (text.length > 0) empty = false;
+          if (!ok) {
+            if (errorBody.length < 2000) errorBody += text;
+            return;
+          }
+          try {
+            onText(text);
+          } catch (error) {
+            failed = true;
+            res.destroy();
+            reject(error);
+          }
+        });
 
         res.on('end', () => {
-          const body = Buffer.concat(chunks).toString();
-
-          if (status === undefined || status < 200 || status >= 300) {
+          if (failed) return;
+          if (!ok) {
             if (status === 401 || status === 403) {
               this.delegatedJWT = undefined;
               this.delegatedJWTExpiresAt = undefined;
             }
-            return reject(new Error(`Request failed with status ${status}: ${body || '<empty body>'}`));
+            return reject(new Error(`Request failed with status ${status}: ${errorBody || '<empty body>'}`));
           }
 
-          if (!body) {
+          if (empty) {
             return reject(new Error('Empty response body'));
           }
 
-          resolve(body);
+          resolve({status: status as number, etag});
         });
 
         res.on('error', reject);
@@ -353,6 +454,75 @@ export class AthomApi {
       req.on('error', reject);
       req.end();
     });
+  }
+}
+
+/** The first non-empty line of a stack. */
+export function firstLine(stack: string | undefined): string {
+  if (!stack) return 'Unknown error';
+  const line = stack.split('\n').map((l) => l.trim()).find((l) => l.length > 0);
+  return line ?? 'Unknown error';
+}
+
+/**
+ * Reads a JSON array of objects or arrays from text that arrives in pieces,
+ * and hands over every element as soon as it is complete.
+ */
+export class JsonArrayReader {
+  private started = false;
+  private finished = false;
+  private depth = 0;
+  private inString = false;
+  private escaped = false;
+  private pending = '';
+
+  constructor(private onItem: (item: unknown) => void) {}
+
+  write(text: string): void {
+    let itemStart = this.depth > 0 ? 0 : -1;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (this.inString) {
+        if (this.escaped) this.escaped = false;
+        else if (ch === '\\') this.escaped = true;
+        else if (ch === '"') this.inString = false;
+        continue;
+      }
+      if (this.depth === 0) {
+        if (ch === ' ' || ch === '\n' || ch === '\r' || ch === '\t') continue;
+        if (this.finished) throw new Error('Unexpected data after the JSON array');
+        if (!this.started) {
+          if (ch !== '[') throw new Error('Expected a JSON array');
+          this.started = true;
+          continue;
+        }
+        if (ch === ',') continue;
+        if (ch === ']') {
+          this.finished = true;
+          continue;
+        }
+        if (ch !== '{' && ch !== '[') throw new Error('Expected objects in the JSON array');
+        itemStart = i;
+        this.depth = 1;
+        continue;
+      }
+      if (ch === '"') this.inString = true;
+      else if (ch === '{' || ch === '[') this.depth++;
+      else if (ch === '}' || ch === ']') {
+        this.depth--;
+        if (this.depth === 0) {
+          const item = this.pending + text.slice(itemStart, i + 1);
+          this.pending = '';
+          itemStart = -1;
+          this.onItem(JSON.parse(item));
+        }
+      }
+    }
+    if (this.depth > 0 && itemStart >= 0) this.pending += text.slice(itemStart);
+  }
+
+  end(): void {
+    if (!this.finished) throw new Error('Incomplete JSON array');
   }
 }
 

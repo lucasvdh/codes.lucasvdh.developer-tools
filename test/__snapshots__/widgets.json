@@ -1,0 +1,2001 @@
+{
+  "Overview A install-overview {}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "totalInstalls": 125,
+    "totalCloud": 35,
+    "totalLocal": 90,
+    "totalDevices": 100,
+    "totalSuggestions": 3,
+    "inReviewCount": 1,
+    "averageRating": 4,
+    "appCount": 2,
+    "growth7d": -63,
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "apps": [
+      {
+        "id": "app.one",
+        "name": "App One",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "brandColor": "#123456",
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "id": "app.two",
+        "name": "App Two",
+        "installs": 5,
+        "cloud": 0,
+        "local": 5,
+        "rating": 0,
+        "hasRating": false,
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "brandColor": "#123456",
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "0.1.0",
+        "testState": "reviewed_rejected",
+        "buildCount": 1,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      }
+    ],
+    "sort": "installs",
+    "limit": 8,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A install-overview {\"sort\":\"growth\",\"limit\":4}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "totalInstalls": 125,
+    "totalCloud": 35,
+    "totalLocal": 90,
+    "totalDevices": 100,
+    "totalSuggestions": 3,
+    "inReviewCount": 1,
+    "averageRating": 4,
+    "appCount": 2,
+    "growth7d": -63,
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "apps": [
+      {
+        "id": "app.one",
+        "name": "App One",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "brandColor": "#123456",
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "id": "app.two",
+        "name": "App Two",
+        "installs": 5,
+        "cloud": 0,
+        "local": 5,
+        "rating": 0,
+        "hasRating": false,
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "brandColor": "#123456",
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "0.1.0",
+        "testState": "reviewed_rejected",
+        "buildCount": 1,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      }
+    ],
+    "sort": "growth",
+    "limit": 4,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A install-overview {\"sort\":\"name\",\"limit\":20}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "totalInstalls": 125,
+    "totalCloud": 35,
+    "totalLocal": 90,
+    "totalDevices": 100,
+    "totalSuggestions": 3,
+    "inReviewCount": 1,
+    "averageRating": 4,
+    "appCount": 2,
+    "growth7d": -63,
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "apps": [
+      {
+        "id": "app.one",
+        "name": "App One",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "brandColor": "#123456",
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "id": "app.two",
+        "name": "App Two",
+        "installs": 5,
+        "cloud": 0,
+        "local": 5,
+        "rating": 0,
+        "hasRating": false,
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "brandColor": "#123456",
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "0.1.0",
+        "testState": "reviewed_rejected",
+        "buildCount": 1,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      }
+    ],
+    "sort": "name",
+    "limit": 20,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A install-trend {\"range\":\"24h\"}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "totalInstalls": 125,
+    "appCount": 2,
+    "updatedAt": 1793613600000,
+    "history": [
+      {
+        "t": 1793491200000,
+        "v": 104
+      },
+      {
+        "t": 1793528100000,
+        "v": 35
+      }
+    ],
+    "historySource": "athom",
+    "range": "24h",
+    "startValue": 104,
+    "endValue": 35,
+    "change": -69,
+    "percentage": -66.34615384615384,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A install-trend {\"range\":\"7d\"}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "totalInstalls": 125,
+    "appCount": 2,
+    "updatedAt": 1793613600000,
+    "history": [
+      {
+        "t": 1792972800000,
+        "v": 98
+      },
+      {
+        "t": 1793059200000,
+        "v": 99
+      },
+      {
+        "t": 1793145600000,
+        "v": 100
+      },
+      {
+        "t": 1793232000000,
+        "v": 101
+      },
+      {
+        "t": 1793318400000,
+        "v": 102
+      },
+      {
+        "t": 1793404800000,
+        "v": 103
+      },
+      {
+        "t": 1793491200000,
+        "v": 104
+      },
+      {
+        "t": 1793528100000,
+        "v": 35
+      }
+    ],
+    "historySource": "athom",
+    "range": "7d",
+    "startValue": 98,
+    "endValue": 35,
+    "change": -63,
+    "percentage": -64.28571428571429,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A install-trend {\"range\":\"30d\"}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "totalInstalls": 125,
+    "appCount": 2,
+    "updatedAt": 1793613600000,
+    "history": [
+      {
+        "t": 1790985600000,
+        "v": 75
+      },
+      {
+        "t": 1791072000000,
+        "v": 76
+      },
+      {
+        "t": 1791158400000,
+        "v": 77
+      },
+      {
+        "t": 1791244800000,
+        "v": 78
+      },
+      {
+        "t": 1791331200000,
+        "v": 79
+      },
+      {
+        "t": 1791417600000,
+        "v": 80
+      },
+      {
+        "t": 1791504000000,
+        "v": 81
+      },
+      {
+        "t": 1791590400000,
+        "v": 82
+      },
+      {
+        "t": 1791676800000,
+        "v": 83
+      },
+      {
+        "t": 1791763200000,
+        "v": 84
+      },
+      {
+        "t": 1791849600000,
+        "v": 85
+      },
+      {
+        "t": 1791936000000,
+        "v": 86
+      },
+      {
+        "t": 1792022400000,
+        "v": 87
+      },
+      {
+        "t": 1792108800000,
+        "v": 88
+      },
+      {
+        "t": 1792195200000,
+        "v": 89
+      },
+      {
+        "t": 1792281600000,
+        "v": 90
+      },
+      {
+        "t": 1792368000000,
+        "v": 91
+      },
+      {
+        "t": 1792454400000,
+        "v": 92
+      },
+      {
+        "t": 1792540800000,
+        "v": 93
+      },
+      {
+        "t": 1792627200000,
+        "v": 94
+      },
+      {
+        "t": 1792713600000,
+        "v": 95
+      },
+      {
+        "t": 1792800000000,
+        "v": 96
+      },
+      {
+        "t": 1792886400000,
+        "v": 97
+      },
+      {
+        "t": 1792972800000,
+        "v": 98
+      },
+      {
+        "t": 1793059200000,
+        "v": 99
+      },
+      {
+        "t": 1793145600000,
+        "v": 100
+      },
+      {
+        "t": 1793232000000,
+        "v": 101
+      },
+      {
+        "t": 1793318400000,
+        "v": 102
+      },
+      {
+        "t": 1793404800000,
+        "v": 103
+      },
+      {
+        "t": 1793491200000,
+        "v": 104
+      },
+      {
+        "t": 1793528100000,
+        "v": 35
+      }
+    ],
+    "historySource": "athom",
+    "range": "30d",
+    "startValue": 75,
+    "endValue": 35,
+    "change": -40,
+    "percentage": -53.333333333333336,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A milestones {\"count\":8}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "apps": [
+      {
+        "id": "app.two",
+        "name": "App Two",
+        "installs": 5,
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "brandColor": "#123456",
+        "target": 100,
+        "previous": 0,
+        "remaining": 95,
+        "progress": 0.05,
+        "stageProgress": 0.05,
+        "growth7d": null,
+        "etaDays": null
+      },
+      {
+        "id": "app.one",
+        "name": "App One",
+        "installs": 120,
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "brandColor": "#123456",
+        "target": 500,
+        "previous": 100,
+        "remaining": 380,
+        "progress": 0.24,
+        "stageProgress": 0.05,
+        "growth7d": -63,
+        "etaDays": null
+      }
+    ],
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A app-spotlight {\"appId\":\"app.one\"}": {
+    "deviceId": "device:overview-userA",
+    "deviceName": "Overview A",
+    "app": {
+      "id": "app.one",
+      "name": "App One",
+      "installs": 120,
+      "cloud": 35,
+      "local": 85,
+      "rating": 4,
+      "hasRating": true,
+      "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+      "imageLarge": "https://apps-api.athom.com/images/12-large.png",
+      "brandColor": "#123456",
+      "owner": "Alice A",
+      "liveVersion": "1.3.0",
+      "testVersion": "1.4.0",
+      "liveState": "live",
+      "testState": "in_review",
+      "liveBuildInstalls": 5,
+      "liveBuildAgeDays": 1,
+      "testBuildInstalls": 0,
+      "suggestionsCount": 3,
+      "deviceCount": 100,
+      "buildCount": 5
+    },
+    "growth24h": -69,
+    "growth7d": -63,
+    "growth30d": -40,
+    "history": [
+      {
+        "t": 1790985600000,
+        "v": 70
+      },
+      {
+        "t": 1791072000000,
+        "v": 71
+      },
+      {
+        "t": 1791158400000,
+        "v": 72
+      },
+      {
+        "t": 1791244800000,
+        "v": 73
+      },
+      {
+        "t": 1791331200000,
+        "v": 74
+      },
+      {
+        "t": 1791417600000,
+        "v": 75
+      },
+      {
+        "t": 1791504000000,
+        "v": 76
+      },
+      {
+        "t": 1791590400000,
+        "v": 77
+      },
+      {
+        "t": 1791676800000,
+        "v": 78
+      },
+      {
+        "t": 1791763200000,
+        "v": 79
+      },
+      {
+        "t": 1791849600000,
+        "v": 80
+      },
+      {
+        "t": 1791936000000,
+        "v": 81
+      },
+      {
+        "t": 1792022400000,
+        "v": 82
+      },
+      {
+        "t": 1792108800000,
+        "v": 83
+      },
+      {
+        "t": 1792195200000,
+        "v": 84
+      },
+      {
+        "t": 1792281600000,
+        "v": 85
+      },
+      {
+        "t": 1792368000000,
+        "v": 86
+      },
+      {
+        "t": 1792454400000,
+        "v": 87
+      },
+      {
+        "t": 1792540800000,
+        "v": 88
+      },
+      {
+        "t": 1792627200000,
+        "v": 89
+      },
+      {
+        "t": 1792713600000,
+        "v": 90
+      },
+      {
+        "t": 1792800000000,
+        "v": 91
+      },
+      {
+        "t": 1792886400000,
+        "v": 92
+      },
+      {
+        "t": 1792972800000,
+        "v": 93
+      },
+      {
+        "t": 1793059200000,
+        "v": 94
+      },
+      {
+        "t": 1793145600000,
+        "v": 95
+      },
+      {
+        "t": 1793232000000,
+        "v": 96
+      },
+      {
+        "t": 1793318400000,
+        "v": 97
+      },
+      {
+        "t": 1793404800000,
+        "v": 98
+      },
+      {
+        "t": 1793491200000,
+        "v": 99
+      },
+      {
+        "t": 1793528100000,
+        "v": 30
+      }
+    ],
+    "historySource": "athom",
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A app-spotlight {\"appId\":\"org.app\"}": {
+    "error": "widgets.app_gone"
+  },
+  "Overview A organization-overview {\"range\":\"7d\"}": {
+    "organizations": [
+      {
+        "deviceId": "org1",
+        "name": "Org One",
+        "appCount": 1,
+        "totalInstalls": 990,
+        "totalDevices": 159,
+        "totalSuggestions": 1,
+        "inReviewCount": 0,
+        "averageRating": 4.8,
+        "ratingSum": 4.8,
+        "ratingCount": 1,
+        "growth": 12,
+        "growthPercent": 1.2269938650306749,
+        "updatedAt": 1793613600000
+      }
+    ],
+    "organizationCount": 1,
+    "appCount": 1,
+    "totalInstalls": 990,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.8,
+    "growth": 12,
+    "growthComplete": true,
+    "range": "7d",
+    "sort": "installs",
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A organization-overview {\"range\":\"30d\",\"sort\":\"growth\"}": {
+    "organizations": [
+      {
+        "deviceId": "org1",
+        "name": "Org One",
+        "appCount": 1,
+        "totalInstalls": 990,
+        "totalDevices": 159,
+        "totalSuggestions": 1,
+        "inReviewCount": 0,
+        "averageRating": 4.8,
+        "ratingSum": 4.8,
+        "ratingCount": 1,
+        "growth": 58,
+        "growthPercent": 6.223175965665236,
+        "updatedAt": 1793613600000
+      }
+    ],
+    "organizationCount": 1,
+    "appCount": 1,
+    "totalInstalls": 990,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.8,
+    "growth": 58,
+    "growthComplete": true,
+    "range": "30d",
+    "sort": "growth",
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A recent-changes {\"range\":\"24h\"}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "changes": [
+      {
+        "t": 1793530800000,
+        "type": "install",
+        "appId": "app.one",
+        "app": "App One",
+        "from": 110,
+        "to": 120,
+        "diff": 10,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "install",
+        "appId": "app.one",
+        "app": "App One",
+        "from": 100,
+        "to": 110,
+        "diff": 10,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "rating",
+        "appId": "app.one",
+        "app": "App One",
+        "from": 4.5,
+        "to": 4,
+        "diff": -0.5,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "live_version",
+        "appId": "app.one",
+        "app": "App One",
+        "from": "1.2.0",
+        "to": "1.3.0",
+        "diff": 0,
+        "value": null,
+        "detail": "New things",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "test_version",
+        "appId": "app.one",
+        "app": "App One",
+        "from": "1.3.0",
+        "to": "1.4.0",
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "review_state",
+        "appId": "app.one",
+        "app": "App One",
+        "from": "test",
+        "to": "in_review",
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "devices",
+        "appId": "app.one",
+        "app": "App One",
+        "from": 70,
+        "to": 100,
+        "diff": 30,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "review_state",
+        "appId": "app.two",
+        "app": "App Two",
+        "from": "test",
+        "to": "reviewed_rejected",
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "installs": 5,
+        "cloud": 0,
+        "local": 5,
+        "rating": 0,
+        "hasRating": false,
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "0.1.0",
+        "testState": "reviewed_rejected",
+        "buildCount": 1,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      },
+      {
+        "t": 1793528100000,
+        "type": "app_deleted",
+        "appId": "app.three",
+        "app": "App Three",
+        "from": "2.0.0",
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/7.svg",
+        "installs": 0,
+        "cloud": 0,
+        "local": 0,
+        "rating": 0,
+        "hasRating": false,
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "",
+        "testState": "",
+        "buildCount": 0,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      },
+      {
+        "t": 1793527800000,
+        "type": "suggestion",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "More widgets",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      }
+    ],
+    "totalAvailable": 10,
+    "range": "24h",
+    "filter": "all",
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A recent-changes {\"range\":\"7d\",\"filter\":\"releases\"}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "changes": [
+      {
+        "t": 1793528100000,
+        "type": "live_version",
+        "appId": "app.one",
+        "app": "App One",
+        "from": "1.2.0",
+        "to": "1.3.0",
+        "diff": 0,
+        "value": null,
+        "detail": "New things",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "test_version",
+        "appId": "app.one",
+        "app": "App One",
+        "from": "1.3.0",
+        "to": "1.4.0",
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "review_state",
+        "appId": "app.one",
+        "app": "App One",
+        "from": "test",
+        "to": "in_review",
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "review_state",
+        "appId": "app.two",
+        "app": "App Two",
+        "from": "test",
+        "to": "reviewed_rejected",
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "installs": 5,
+        "cloud": 0,
+        "local": 5,
+        "rating": 0,
+        "hasRating": false,
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "0.1.0",
+        "testState": "reviewed_rejected",
+        "buildCount": 1,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      },
+      {
+        "t": 1793528100000,
+        "type": "app_deleted",
+        "appId": "app.three",
+        "app": "App Three",
+        "from": "2.0.0",
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/7.svg",
+        "installs": 0,
+        "cloud": 0,
+        "local": 0,
+        "rating": 0,
+        "hasRating": false,
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "",
+        "testState": "",
+        "buildCount": 0,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      },
+      {
+        "t": 1793526300000,
+        "type": "build",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": "1.4.0",
+        "diff": 0,
+        "value": null,
+        "detail": "v1.4.0 in_review",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793524500000,
+        "type": "build",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": "1.3.0",
+        "diff": 0,
+        "value": null,
+        "detail": "v1.3.0 live",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793354400000,
+        "type": "build",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": "1.3.0",
+        "diff": 0,
+        "value": null,
+        "detail": "v1.3.0 archived",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793181600000,
+        "type": "build",
+        "appId": "app.two",
+        "app": "App Two",
+        "from": null,
+        "to": "0.1.0",
+        "diff": 0,
+        "value": null,
+        "detail": "v0.1.0 test",
+        "iconUrl": "https://apps-api.athom.com/icons/3.svg",
+        "installs": 5,
+        "cloud": 0,
+        "local": 5,
+        "rating": 0,
+        "hasRating": false,
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "",
+        "testVersion": "0.1.0",
+        "testState": "reviewed_rejected",
+        "buildCount": 1,
+        "liveBuildAgeDays": 0,
+        "growth7d": null
+      }
+    ],
+    "totalAvailable": 9,
+    "range": "7d",
+    "filter": "releases",
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview A recent-changes {\"range\":\"30d\",\"filter\":\"activity\"}": {
+    "deviceId": "device:overview-userA",
+    "name": "Overview A",
+    "changes": [
+      {
+        "t": 1793528100000,
+        "type": "rating",
+        "appId": "app.one",
+        "app": "App One",
+        "from": 4.5,
+        "to": 4,
+        "diff": -0.5,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793528100000,
+        "type": "devices",
+        "appId": "app.one",
+        "app": "App One",
+        "from": 70,
+        "to": 100,
+        "diff": 30,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793527800000,
+        "type": "suggestion",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "More widgets",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793440800000,
+        "type": "suggestion",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "Support Zigbee",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      },
+      {
+        "t": 1793268000000,
+        "type": "suggestion",
+        "appId": "app.one",
+        "app": "App One",
+        "from": null,
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "Add dark mode",
+        "iconUrl": "https://apps-api.athom.com/icons/12.svg",
+        "installs": 120,
+        "cloud": 35,
+        "local": 85,
+        "rating": 4,
+        "hasRating": true,
+        "deviceCount": 100,
+        "suggestionsCount": 3,
+        "liveVersion": "1.3.0",
+        "testVersion": "1.4.0",
+        "testState": "in_review",
+        "buildCount": 5,
+        "liveBuildAgeDays": 1,
+        "growth7d": -63
+      }
+    ],
+    "totalAvailable": 5,
+    "range": "30d",
+    "filter": "activity",
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B install-overview {}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "totalInstalls": 1010,
+    "totalCloud": 595,
+    "totalLocal": 415,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.9,
+    "appCount": 2,
+    "growth7d": 18,
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "apps": [
+      {
+        "id": "org.app",
+        "name": "Org App",
+        "installs": 990,
+        "cloud": 595,
+        "local": 395,
+        "rating": 4.8,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+        "brandColor": "#123456",
+        "deviceCount": 159,
+        "suggestionsCount": 1,
+        "liveVersion": "3.1.0",
+        "testVersion": "3.1.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 31,
+        "growth7d": 12
+      },
+      {
+        "id": "app.five",
+        "name": "App Five",
+        "installs": 20,
+        "cloud": 0,
+        "local": 20,
+        "rating": 5,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/1.svg",
+        "brandColor": "#123456",
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "1.0.0",
+        "testVersion": "1.0.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 6,
+        "growth7d": 6
+      }
+    ],
+    "sort": "installs",
+    "limit": 8,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B install-overview {\"sort\":\"growth\",\"limit\":4}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "totalInstalls": 1010,
+    "totalCloud": 595,
+    "totalLocal": 415,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.9,
+    "appCount": 2,
+    "growth7d": 18,
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "apps": [
+      {
+        "id": "org.app",
+        "name": "Org App",
+        "installs": 990,
+        "cloud": 595,
+        "local": 395,
+        "rating": 4.8,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+        "brandColor": "#123456",
+        "deviceCount": 159,
+        "suggestionsCount": 1,
+        "liveVersion": "3.1.0",
+        "testVersion": "3.1.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 31,
+        "growth7d": 12
+      },
+      {
+        "id": "app.five",
+        "name": "App Five",
+        "installs": 20,
+        "cloud": 0,
+        "local": 20,
+        "rating": 5,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/1.svg",
+        "brandColor": "#123456",
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "1.0.0",
+        "testVersion": "1.0.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 6,
+        "growth7d": 6
+      }
+    ],
+    "sort": "growth",
+    "limit": 4,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B install-overview {\"sort\":\"name\",\"limit\":20}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "totalInstalls": 1010,
+    "totalCloud": 595,
+    "totalLocal": 415,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.9,
+    "appCount": 2,
+    "growth7d": 18,
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "apps": [
+      {
+        "id": "app.five",
+        "name": "App Five",
+        "installs": 20,
+        "cloud": 0,
+        "local": 20,
+        "rating": 5,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/1.svg",
+        "brandColor": "#123456",
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "1.0.0",
+        "testVersion": "1.0.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 6,
+        "growth7d": 6
+      },
+      {
+        "id": "org.app",
+        "name": "Org App",
+        "installs": 990,
+        "cloud": 595,
+        "local": 395,
+        "rating": 4.8,
+        "hasRating": true,
+        "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+        "brandColor": "#123456",
+        "deviceCount": 159,
+        "suggestionsCount": 1,
+        "liveVersion": "3.1.0",
+        "testVersion": "3.1.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 31,
+        "growth7d": 12
+      }
+    ],
+    "sort": "name",
+    "limit": 20,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B install-trend {\"range\":\"24h\"}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "totalInstalls": 1010,
+    "appCount": 2,
+    "updatedAt": 1793613600000,
+    "history": [
+      {
+        "t": 1793527200000,
+        "v": 1010
+      },
+      {
+        "t": 1793530800000,
+        "v": 1010
+      },
+      {
+        "t": 1793613600000,
+        "v": 1010
+      }
+    ],
+    "historySource": "local",
+    "range": "24h",
+    "startValue": 1010,
+    "endValue": 1010,
+    "change": 0,
+    "percentage": 0,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B install-trend {\"range\":\"7d\"}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "totalInstalls": 1010,
+    "appCount": 2,
+    "updatedAt": 1793613600000,
+    "history": [
+      {
+        "t": 1792972800000,
+        "v": 1019
+      },
+      {
+        "t": 1793059200000,
+        "v": 1022
+      },
+      {
+        "t": 1793145600000,
+        "v": 1025
+      },
+      {
+        "t": 1793232000000,
+        "v": 1028
+      },
+      {
+        "t": 1793318400000,
+        "v": 1031
+      },
+      {
+        "t": 1793404800000,
+        "v": 1034
+      },
+      {
+        "t": 1793491200000,
+        "v": 1037
+      }
+    ],
+    "historySource": "athom",
+    "range": "7d",
+    "startValue": 1019,
+    "endValue": 1037,
+    "change": 18,
+    "percentage": 1.7664376840039255,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B install-trend {\"range\":\"30d\"}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "totalInstalls": 1010,
+    "appCount": 2,
+    "updatedAt": 1793613600000,
+    "history": [
+      {
+        "t": 1792713600000,
+        "v": 1010
+      },
+      {
+        "t": 1792800000000,
+        "v": 1013
+      },
+      {
+        "t": 1792886400000,
+        "v": 1016
+      },
+      {
+        "t": 1792972800000,
+        "v": 1019
+      },
+      {
+        "t": 1793059200000,
+        "v": 1022
+      },
+      {
+        "t": 1793145600000,
+        "v": 1025
+      },
+      {
+        "t": 1793232000000,
+        "v": 1028
+      },
+      {
+        "t": 1793318400000,
+        "v": 1031
+      },
+      {
+        "t": 1793404800000,
+        "v": 1034
+      },
+      {
+        "t": 1793491200000,
+        "v": 1037
+      }
+    ],
+    "historySource": "athom",
+    "range": "30d",
+    "startValue": 1010,
+    "endValue": 1037,
+    "change": 27,
+    "percentage": 2.6732673267326734,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B milestones {\"count\":8}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "apps": [
+      {
+        "id": "org.app",
+        "name": "Org App",
+        "installs": 990,
+        "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+        "brandColor": "#123456",
+        "target": 1000,
+        "previous": 500,
+        "remaining": 10,
+        "progress": 0.99,
+        "stageProgress": 0.98,
+        "growth7d": 12,
+        "etaDays": 6
+      },
+      {
+        "id": "app.five",
+        "name": "App Five",
+        "installs": 20,
+        "iconUrl": "https://apps-api.athom.com/icons/1.svg",
+        "brandColor": "#123456",
+        "target": 100,
+        "previous": 0,
+        "remaining": 80,
+        "progress": 0.2,
+        "stageProgress": 0.2,
+        "growth7d": 6,
+        "etaDays": 94
+      }
+    ],
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B app-spotlight {\"appId\":\"app.one\"}": {
+    "error": "widgets.app_gone"
+  },
+  "Overview B app-spotlight {\"appId\":\"org.app\"}": {
+    "deviceId": "device:overview-userB",
+    "deviceName": "Overview B",
+    "app": {
+      "id": "org.app",
+      "name": "Org App",
+      "installs": 990,
+      "cloud": 595,
+      "local": 395,
+      "rating": 4.8,
+      "hasRating": true,
+      "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+      "imageLarge": "https://apps-api.athom.com/images/2-large.png",
+      "brandColor": "#123456",
+      "owner": "Org One",
+      "liveVersion": "3.1.0",
+      "testVersion": "3.1.0",
+      "liveState": "live",
+      "testState": "live",
+      "liveBuildInstalls": 1000,
+      "liveBuildAgeDays": 31,
+      "testBuildInstalls": 1000,
+      "suggestionsCount": 1,
+      "deviceCount": 159,
+      "buildCount": 1
+    },
+    "growth24h": 0,
+    "growth7d": 12,
+    "growth30d": 58,
+    "history": [
+      {
+        "t": 1790985600000,
+        "v": 960
+      },
+      {
+        "t": 1791072000000,
+        "v": 962
+      },
+      {
+        "t": 1791158400000,
+        "v": 964
+      },
+      {
+        "t": 1791244800000,
+        "v": 966
+      },
+      {
+        "t": 1791331200000,
+        "v": 968
+      },
+      {
+        "t": 1791417600000,
+        "v": 970
+      },
+      {
+        "t": 1791504000000,
+        "v": 972
+      },
+      {
+        "t": 1791590400000,
+        "v": 974
+      },
+      {
+        "t": 1791676800000,
+        "v": 976
+      },
+      {
+        "t": 1791763200000,
+        "v": 978
+      },
+      {
+        "t": 1791849600000,
+        "v": 980
+      },
+      {
+        "t": 1791936000000,
+        "v": 982
+      },
+      {
+        "t": 1792022400000,
+        "v": 984
+      },
+      {
+        "t": 1792108800000,
+        "v": 986
+      },
+      {
+        "t": 1792195200000,
+        "v": 988
+      },
+      {
+        "t": 1792281600000,
+        "v": 990
+      },
+      {
+        "t": 1792368000000,
+        "v": 992
+      },
+      {
+        "t": 1792454400000,
+        "v": 994
+      },
+      {
+        "t": 1792540800000,
+        "v": 996
+      },
+      {
+        "t": 1792627200000,
+        "v": 998
+      },
+      {
+        "t": 1792713600000,
+        "v": 1000
+      },
+      {
+        "t": 1792800000000,
+        "v": 1002
+      },
+      {
+        "t": 1792886400000,
+        "v": 1004
+      },
+      {
+        "t": 1792972800000,
+        "v": 1006
+      },
+      {
+        "t": 1793059200000,
+        "v": 1008
+      },
+      {
+        "t": 1793145600000,
+        "v": 1010
+      },
+      {
+        "t": 1793232000000,
+        "v": 1012
+      },
+      {
+        "t": 1793318400000,
+        "v": 1014
+      },
+      {
+        "t": 1793404800000,
+        "v": 1016
+      },
+      {
+        "t": 1793491200000,
+        "v": 1018
+      }
+    ],
+    "historySource": "athom",
+    "updatedAt": 1793613600000,
+    "enrichmentUpdatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B organization-overview {\"range\":\"7d\"}": {
+    "organizations": [
+      {
+        "deviceId": "org1",
+        "name": "Org One",
+        "appCount": 1,
+        "totalInstalls": 990,
+        "totalDevices": 159,
+        "totalSuggestions": 1,
+        "inReviewCount": 0,
+        "averageRating": 4.8,
+        "ratingSum": 4.8,
+        "ratingCount": 1,
+        "growth": 12,
+        "growthPercent": 1.2269938650306749,
+        "updatedAt": 1793613600000
+      }
+    ],
+    "organizationCount": 1,
+    "appCount": 1,
+    "totalInstalls": 990,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.8,
+    "growth": 12,
+    "growthComplete": true,
+    "range": "7d",
+    "sort": "installs",
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B organization-overview {\"range\":\"30d\",\"sort\":\"growth\"}": {
+    "organizations": [
+      {
+        "deviceId": "org1",
+        "name": "Org One",
+        "appCount": 1,
+        "totalInstalls": 990,
+        "totalDevices": 159,
+        "totalSuggestions": 1,
+        "inReviewCount": 0,
+        "averageRating": 4.8,
+        "ratingSum": 4.8,
+        "ratingCount": 1,
+        "growth": 58,
+        "growthPercent": 6.223175965665236,
+        "updatedAt": 1793613600000
+      }
+    ],
+    "organizationCount": 1,
+    "appCount": 1,
+    "totalInstalls": 990,
+    "totalDevices": 159,
+    "totalSuggestions": 1,
+    "inReviewCount": 0,
+    "averageRating": 4.8,
+    "growth": 58,
+    "growthComplete": true,
+    "range": "30d",
+    "sort": "growth",
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B recent-changes {\"range\":\"24h\"}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "changes": [
+      {
+        "t": 1793528100000,
+        "type": "install",
+        "appId": "org.app",
+        "app": "Org App",
+        "from": 1000,
+        "to": 990,
+        "diff": -10,
+        "value": null,
+        "detail": "",
+        "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+        "installs": 990,
+        "cloud": 595,
+        "local": 395,
+        "rating": 4.8,
+        "hasRating": true,
+        "deviceCount": 159,
+        "suggestionsCount": 1,
+        "liveVersion": "3.1.0",
+        "testVersion": "3.1.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 31,
+        "growth7d": 12
+      }
+    ],
+    "totalAvailable": 1,
+    "range": "24h",
+    "filter": "all",
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B recent-changes {\"range\":\"7d\",\"filter\":\"releases\"}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "changes": [
+      {
+        "t": 1793095200000,
+        "type": "build",
+        "appId": "app.five",
+        "app": "App Five",
+        "from": null,
+        "to": "1.0.0",
+        "diff": 0,
+        "value": null,
+        "detail": "v1.0.0 live",
+        "iconUrl": "https://apps-api.athom.com/icons/1.svg",
+        "installs": 20,
+        "cloud": 0,
+        "local": 20,
+        "rating": 5,
+        "hasRating": true,
+        "deviceCount": 0,
+        "suggestionsCount": 0,
+        "liveVersion": "1.0.0",
+        "testVersion": "1.0.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 6,
+        "growth7d": 6
+      }
+    ],
+    "totalAvailable": 1,
+    "range": "7d",
+    "filter": "releases",
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "Overview B recent-changes {\"range\":\"30d\",\"filter\":\"activity\"}": {
+    "deviceId": "device:overview-userB",
+    "name": "Overview B",
+    "changes": [
+      {
+        "t": 1792749600000,
+        "type": "suggestion",
+        "appId": "org.app",
+        "app": "Org App",
+        "from": null,
+        "to": null,
+        "diff": 0,
+        "value": null,
+        "detail": "Org idea",
+        "iconUrl": "https://apps-api.athom.com/icons/2.svg",
+        "installs": 990,
+        "cloud": 595,
+        "local": 395,
+        "rating": 4.8,
+        "hasRating": true,
+        "deviceCount": 159,
+        "suggestionsCount": 1,
+        "liveVersion": "3.1.0",
+        "testVersion": "3.1.0",
+        "testState": "live",
+        "buildCount": 1,
+        "liveBuildAgeDays": 31,
+        "growth7d": 12
+      }
+    ],
+    "totalAvailable": 1,
+    "range": "30d",
+    "filter": "activity",
+    "updatedAt": 1793613600000,
+    "locale": "en",
+    "timeZone": "Europe/Amsterdam"
+  },
+  "autocompleteDevice": [
+    {
+      "name": "Overview A",
+      "description": "widgets.device_description {\"apps\":2,\"installs\":125,\"devices\":100}",
+      "id": "device:overview-userA"
+    },
+    {
+      "name": "Overview B",
+      "description": "widgets.device_description {\"apps\":2,\"installs\":1010,\"devices\":159}",
+      "id": "device:overview-userB"
+    }
+  ],
+  "autocompleteApp": [
+    {
+      "name": "Org App",
+      "description": "widgets.app_description {\"installs\":990,\"devices\":159,\"version\":\"v3.1.0\"}",
+      "id": "org.app",
+      "deviceId": "device:overview-userB"
+    },
+    {
+      "name": "App Five",
+      "description": "widgets.app_description {\"installs\":20,\"devices\":0,\"version\":\"v1.0.0\"}",
+      "id": "app.five",
+      "deviceId": "device:overview-userB"
+    }
+  ]
+}
