@@ -1,5 +1,9 @@
 import AthomApi, {AppData, BuildDetail, BuildSummary, StatPoint, Suggestion} from "./AthomApi";
 
+const DAY = 24 * 60 * 60 * 1000;
+/** How far back install stats are kept; the widgets show at most 30 days. */
+export const STATS_RETENTION_MS = 35 * DAY;
+
 export type AppDetailKey = 'suggestions' | 'builds' | 'installStats' | 'driverStats' | 'liveBuild';
 
 /** The per-app developer data; a field is undefined when its call failed. */
@@ -16,6 +20,9 @@ export interface AppDetails {
 /**
  * Builds, suggestions, install and driver stats and the live build of each
  * app, fetched once and shared by the app driver and the dashboard widgets.
+ *
+ * Only what those readers use is kept: the API returns the whole history of
+ * every driver, the readme of the live build in every language, and more.
  */
 export class AppDetailsCache {
   private cache: Map<string, AppDetails> = new Map();
@@ -34,15 +41,15 @@ export class AppDetailsCache {
     ]);
 
     const details: AppDetails = {fetchedAt: Date.now(), errors: {}};
-    if (suggestions.status === 'fulfilled') details.suggestions = suggestions.value;
+    if (suggestions.status === 'fulfilled') details.suggestions = compactSuggestions(suggestions.value);
     else details.errors.suggestions = suggestions.reason;
-    if (builds.status === 'fulfilled') details.builds = builds.value;
+    if (builds.status === 'fulfilled') details.builds = compactBuilds(builds.value);
     else details.errors.builds = builds.reason;
-    if (installStats.status === 'fulfilled') details.installStats = installStats.value;
+    if (installStats.status === 'fulfilled') details.installStats = compactInstallStats(installStats.value);
     else details.errors.installStats = installStats.reason;
-    if (driverStats.status === 'fulfilled') details.driverStats = driverStats.value;
+    if (driverStats.status === 'fulfilled') details.driverStats = compactDriverStats(driverStats.value);
     else details.errors.driverStats = driverStats.reason;
-    if (liveBuild.status === 'fulfilled') details.liveBuild = liveBuild.value;
+    if (liveBuild.status === 'fulfilled') details.liveBuild = compactBuildDetail(liveBuild.value);
     else details.errors.liveBuild = liveBuild.reason;
 
     this.cache.set(appId, details);
@@ -55,6 +62,87 @@ export class AppDetailsCache {
     if (cached && Date.now() - cached.fetchedAt < maxAgeMs) return cached;
     return this.fetch(api, appData);
   }
+}
+
+function compactSuggestions(suggestions: Suggestion[]): Suggestion[] {
+  if (!Array.isArray(suggestions)) return suggestions;
+  return suggestions.map((suggestion) => ({
+    id: suggestion?.id,
+    suggestionText: suggestion?.suggestionText,
+    createdAt: suggestion?.createdAt,
+  }));
+}
+
+function compactBuilds(builds: BuildSummary[]): BuildSummary[] {
+  if (!Array.isArray(builds)) return builds;
+  return builds.map((build) => ({
+    id: build?.id,
+    crashes: build?.crashes,
+    installs: build?.installs,
+    version: build?.version,
+    state: build?.state,
+    createdAt: build?.createdAt,
+    stateChangedAt: build?.stateChangedAt,
+    platforms: build?.platforms,
+  }));
+}
+
+function compactBuildDetail(build: BuildDetail | null): BuildDetail | null {
+  if (!build || typeof build !== 'object') return build;
+  return {id: build.id, version: build.version, state: build.state, changelog: build.changelog};
+}
+
+/** The points in original order whose index is in keep. */
+function pick(points: StatPoint[], keep: Set<number>): StatPoint[] {
+  return points.filter((_, index) => keep.has(index));
+}
+
+/** The indexes of the last two points with a number value: the 7 day trend. */
+function lastNumbers(points: StatPoint[], count: number): number[] {
+  const indexes: number[] = [];
+  for (let i = points.length - 1; i >= 0 && indexes.length < count; i--) {
+    if (typeof points[i]?.value === 'number') indexes.push(i);
+  }
+  return indexes;
+}
+
+/** The retention window for the widgets, plus the two points of the trend. */
+function compactInstallStats(points: StatPoint[]): StatPoint[] {
+  if (!Array.isArray(points)) return points;
+  const cutoff = Date.now() - STATS_RETENTION_MS;
+  const keep = new Set<number>(lastNumbers(points, 2));
+  points.forEach((point, index) => {
+    if (Date.parse(point?.date || '') >= cutoff) keep.add(index);
+  });
+  return pick(points, keep);
+}
+
+/**
+ * Per driver only the latest count: the last point with a number value
+ * (device count) and the newest dated point (widgets).
+ */
+function compactDriverStats(stats: Record<string, StatPoint[]>): Record<string, StatPoint[]> {
+  if (!stats || typeof stats !== 'object') return stats;
+  const compact: Record<string, StatPoint[]> = {};
+  for (const [driverId, series] of Object.entries(stats)) {
+    if (!Array.isArray(series)) {
+      compact[driverId] = series;
+      continue;
+    }
+    const keep = new Set<number>(lastNumbers(series, 1));
+    let newest = -1;
+    let newestTime = -Infinity;
+    series.forEach((point, index) => {
+      const time = Date.parse(point?.date || '');
+      if (Number.isFinite(time) && Number.isFinite(Number(point?.value)) && time >= newestTime) {
+        newest = index;
+        newestTime = time;
+      }
+    });
+    if (newest >= 0) keep.add(newest);
+    compact[driverId] = pick(series, keep);
+  }
+  return compact;
 }
 
 export default AppDetailsCache;

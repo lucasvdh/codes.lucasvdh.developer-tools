@@ -2,8 +2,9 @@
 
 /**
  * A fake of the Athom APIs the app calls, driven by a scenario object the
- * tests change between polls. It replaces AthomApi#request, the one place
- * where the app does HTTP.
+ * tests change between polls. It replaces AthomApi#send, the one place
+ * where the app does HTTP, and hands over bodies in small pieces the way
+ * a network does.
  */
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -23,15 +24,15 @@ class FakeAthom {
 
   install(AthomApi) {
     const fake = this;
-    this.original = AthomApi.prototype.request;
+    this.original = AthomApi.prototype.send;
     this.AthomApi = AthomApi;
-    AthomApi.prototype.request = function request(options) {
-      return fake.handle(this, options);
+    AthomApi.prototype.send = function send(options, onText) {
+      return fake.handle(this, options, onText);
     };
   }
 
   uninstall() {
-    if (this.AthomApi) this.AthomApi.prototype.request = this.original;
+    if (this.AthomApi) this.AthomApi.prototype.send = this.original;
   }
 
   /** Requests made since the last call, as "METHOD host path". */
@@ -41,7 +42,7 @@ class FakeAthom {
     return requests;
   }
 
-  handle(client, options) {
+  handle(client, options, onText) {
     this.inflight++;
     const auth = String(options.headers?.authorization || '').replace(/^Bearer /, '');
     this.requests.push(`${options.method} ${options.hostname} ${options.path}`);
@@ -49,7 +50,10 @@ class FakeAthom {
       setImmediate(() => {
         this.inflight--;
         try {
-          resolve(this.respond(options, auth));
+          const body = this.respond(options, auth);
+          if (!body) throw new Error('Empty response body');
+          for (let i = 0; i < body.length; i += FakeAthom.CHUNK) onText(body.slice(i, i + FakeAthom.CHUNK));
+          resolve();
         } catch (error) {
           reject(error);
         }
@@ -111,5 +115,8 @@ class FakeAthom {
     throw new Error(`Request failed with status 404: ${path}`);
   }
 }
+
+// Odd, so pieces end inside strings, escapes and numbers.
+FakeAthom.CHUNK = 37;
 
 module.exports = {FakeAthom, fakeJwt};

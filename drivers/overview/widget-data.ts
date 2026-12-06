@@ -1,7 +1,7 @@
 "use strict";
 
 import {AppData, BuildSummary, LocalizedData, StatPoint, Suggestion} from "../../lib/AthomApi";
-import {AppDetailKey, AppDetails} from "../../lib/AppDetailsCache";
+import {AppDetailKey, AppDetails, STATS_RETENTION_MS} from "../../lib/AppDetailsCache";
 
 /**
  * Data for the dashboard widgets of one App overview device. Everything is
@@ -14,7 +14,7 @@ import {AppDetailKey, AppDetails} from "../../lib/AppDetailsCache";
  */
 
 const DAY = 24 * 60 * 60 * 1000;
-const RETENTION_MS = 35 * DAY;
+const RETENTION_MS = STATS_RETENTION_MS;
 export const DEVELOPER_DATA_INTERVAL = 15 * 60 * 1000;
 // The device store is rewritten on every poll, so keep the local history
 // coarse: the widgets need at most 30 days and at least a 24 hour range.
