@@ -1,0 +1,36 @@
+name: Test
+
+# pull_request (never pull_request_target): runs from a fork get a read-only
+# token and no secrets.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The token can only read the repository; no job asks for more.
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a full commit SHA, so a moved tag can't change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No dependency cache: nothing is shared between runs.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # The lockfile decides the exact versions; install scripts of dependencies don't run.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - run: npm test
